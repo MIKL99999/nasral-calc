@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nasral-calc",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  // Хранилище цен новых игр. При первом деплое wrangler создаст его сам.
+  "kv_namespaces": [{ "binding": "KNOWN" }],
+  // Раз в 15 минут запоминаем стартовые цены игр, которые сейчас проходят стримеры.
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "observability": { "enabled": true }
+}

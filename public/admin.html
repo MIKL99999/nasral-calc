@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Управление — калькулятор крон</title>
+<style>
+  :root { --bg:#17120e; --panel:#221a14; --panel2:#2b2119; --line:#3d3026; --text:#efe6da; --muted:#a8998a;
+          --gold:#e2b65c; --good:#8fc27a; --bad:#e07a5f; --r:12px; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:560px; margin:0 auto; padding:40px 20px; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  a { color:var(--gold); }
+  .sub { color:var(--muted); margin:0 0 24px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:20px; margin-bottom:16px; }
+  .state { display:flex; align-items:center; gap:12px; font-size:18px; font-weight:600; }
+  .dot { width:12px; height:12px; border-radius:50%; background:var(--muted); }
+  .on .dot { background:var(--good); box-shadow:0 0 10px var(--good); }
+  .off .dot { background:var(--bad); }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:4px 16px; margin:14px 0 0; color:var(--muted); font-size:14px; }
+  dd { margin:0; color:var(--text); }
+  label { display:block; font-size:13px; color:var(--muted); margin-bottom:6px; }
+  input { width:100%; padding:10px 12px; font-size:15px; color:var(--text); background:var(--panel2);
+          border:1px solid var(--line); border-radius:8px; outline:none; }
+  input:focus { border-color:var(--gold); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  button { padding:10px 16px; font-size:15px; border-radius:8px; border:1px solid var(--line); cursor:pointer;
+           background:var(--panel2); color:var(--text); }
+  button.primary { background:var(--gold); color:#1b140d; border-color:var(--gold); font-weight:600; }
+  button:disabled { opacity:.5; cursor:default; }
+  .msg { margin-top:12px; font-size:14px; min-height:21px; }
+  .msg.err { color:var(--bad); } .msg.ok { color:var(--good); }
+  .note { color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Обновление данных с nasral.pro</h1>
+  <p class="sub"><a href="/">← к калькулятору</a></p>
+
+  <div class="card">
+    <div class="state" id="state"><span class="dot"></span><span id="stateText">Загрузка…</span></div>
+    <dl>
+      <dt>Последняя проверка</dt><dd id="last">—</dd>
+      <dt>Переключено</dt><dd id="changed">—</dd>
+      <dt>Точных цен</dt><dd id="count">—</dd>
+    </dl>
+    <p class="note">Когда обновление включено, сервер раз в 15 минут сохраняет точные цены игр, которые сейчас проходят стримеры.
+      Если выключить, цены новых игр перестанут обновляться, а калькулятор будет брать уже сохранённые цены и оценку.
+      Поиск игр продолжит работать.</p>
+  </div>
+
+  <div class="card">
+    <label for="token">Токен администратора</label>
+    <input id="token" type="password" autocomplete="current-password" placeholder="ADMIN_TOKEN">
+    <div class="row">
+      <button class="primary" id="on">Включить</button>
+      <button id="off">Выключить</button>
+      <button id="now">Обновить сейчас</button>
+    </div>
+    <div class="msg" id="msg"></div>
+    <p class="note">Токен запоминается только в этом браузере.</p>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const token = $('token');
+token.value = localStorage.getItem('nasral-admin-token') || '';
+const fmt = s => s ? new Date(s).toLocaleString('ru-RU') : '—';
+
+function show(s) {
+  const st = $('state');
+  st.className = 'state ' + (s.sync ? 'on' : 'off');
+  $('stateText').textContent = s.sync ? 'Обновление включено' : 'Обновление выключено';
+  $('last').textContent = s.lastRefreshAt ? `${fmt(s.lastRefreshAt)} (новых цен: ${s.lastRefreshAdded})` : '—';
+  $('changed').textContent = fmt(s.changedAt);
+  $('count').textContent = `${s.knownBundled} встроенных + ${s.knownStored} сохранённых`;
+  if (!s.adminConfigured) msg('На сервере не задан ADMIN_TOKEN: управление недоступно.', true);
+}
+function msg(text, err) { const m = $('msg'); m.textContent = text; m.className = 'msg ' + (err ? 'err' : 'ok'); }
+
+async function load() {
+  try { show(await (await fetch('/api/status')).json()); } catch (e) { msg('Не удалось получить статус: ' + e.message, true); }
+}
+async function call(path, body) {
+  const t = token.value.trim();
+  if (!t) return msg('Введите токен.', true);
+  document.querySelectorAll('button').forEach(b => b.disabled = true);
+  try {
+    const r = await fetch(path, { method: 'POST', headers: { 'Authorization': 'Bearer ' + t, 'Content-Type': 'application/json' },
+                                  body: JSON.stringify(body || {}) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || r.status);
+    localStorage.setItem('nasral-admin-token', t);
+    show(d);
+    return d;
+  } catch (e) { msg(e.message, true); }
+  finally { document.querySelectorAll('button').forEach(b => b.disabled = false); }
+}
+$('on').onclick = async () => { if (await call('/api/admin/sync', { enabled: true })) msg('Обновление включено.'); };
+$('off').onclick = async () => { if (await call('/api/admin/sync', { enabled: false })) msg('Обновление выключено.'); };
+$('now').onclick = async () => { const d = await call('/api/admin/refresh'); if (d) msg(`Готово, новых цен: ${d.added}.`); };
+load();
+</script>
+</body>
+</html>

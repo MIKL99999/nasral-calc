@@ -1,0 +1,195 @@
+// Калькулятор крон NASRAL 2026 на Cloudflare Workers.
+// - статика (public/) отдаётся через ASSETS;
+// - /api/search проксирует поиск игр nasral.pro (их API не пускает браузеры с чужих доменов);
+// - /api/known отдаёт точные цены игр, которые уже выпадали на ивенте;
+// - cron раз в 15 минут запоминает стартовые цены игр, которые сейчас проходят стримеры (KV);
+// - /admin и /api/admin/* включают и выключают обновление цен с nasral.pro (нужен ADMIN_TOKEN).
+import BUNDLED from "./known.json";
+
+const API = "https://api.nasral.pro/api";
+const UA = { "User-Agent": "nasral-calc (cloudflare worker)", Accept: "application/json" };
+const SEARCH_TTL = 600; // секунд
+const KNOWN_TTL = 300;
+const SETTINGS_TTL = 30;
+const KV_PRICES = "prices";
+const KV_SETTINGS = "settings";
+const DEFAULT_SETTINGS = { sync: true, changedAt: null, lastRefreshAt: null, lastRefreshAdded: 0 };
+
+const memory = new Map(); // кэш на время жизни изолята
+
+function json(data, status = 200, maxAge = 0) {
+  return new Response(typeof data === "string" ? data : JSON.stringify(data), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": maxAge ? `public, max-age=${maxAge}` : "no-store",
+    },
+  });
+}
+
+async function cached(key, ttl, load) {
+  const hit = memory.get(key);
+  if (hit && Date.now() - hit.at < ttl * 1000) return hit.value;
+  const value = await load();
+  memory.set(key, { at: Date.now(), value });
+  if (memory.size > 500) memory.delete(memory.keys().next().value);
+  return value;
+}
+
+// ---------- настройки ----------
+
+async function readSettings(env) {
+  if (!env.KNOWN) return { ...DEFAULT_SETTINGS };
+  return { ...DEFAULT_SETTINGS, ...((await env.KNOWN.get(KV_SETTINGS, "json")) || {}) };
+}
+
+const settings = env => cached("settings", SETTINGS_TTL, () => readSettings(env));
+
+async function saveSettings(env, patch) {
+  const next = { ...(await readSettings(env)), ...patch };
+  await env.KNOWN.put(KV_SETTINGS, JSON.stringify(next));
+  memory.delete("settings");
+  memory.delete("known");
+  return next;
+}
+
+// ---------- поиск ----------
+
+async function search(url, ctx) {
+  const name = (url.searchParams.get("name") || "").trim().slice(0, 100);
+  if (name.length < 2) return json({ data: { array: [] } });
+
+  const cacheKey = new Request(`https://cache.local/search?name=${encodeURIComponent(name.toLowerCase())}`);
+  const edge = caches.default;
+  const hit = await edge.match(cacheKey);
+  if (hit) return hit;
+
+  try {
+    const body = await cached("s:" + name.toLowerCase(), SEARCH_TTL, async () => {
+      const r = await fetch(`${API}/public/game/search?name=${encodeURIComponent(name)}`, { headers: UA });
+      if (!r.ok) throw new Error(`nasral.pro ответил ${r.status}`);
+      const text = await r.text();
+      JSON.parse(text);
+      return text;
+    });
+    const res = json(body, 200, SEARCH_TTL);
+    ctx.waitUntil(edge.put(cacheKey, res.clone()));
+    return res;
+  } catch (e) {
+    return json({ error: String(e.message || e) }, 502);
+  }
+}
+
+// ---------- цены ----------
+
+// Стартовые цены игр, которые сейчас проходят. ggpReward у текущей игры = точная стартовая цена.
+async function currentPrices() {
+  const r = await fetch(`${API}/public/player/list`, { headers: UA });
+  if (!r.ok) throw new Error(`player/list ${r.status}`);
+  const d = await r.json();
+  const out = {};
+  for (const x of d?.data?.array || []) {
+    const c = x.currentAuctionResult;
+    if (c && c.type === "game" && c.hltbId && Number.isFinite(c.ggpReward)) out[String(c.hltbId)] = c.ggpReward;
+  }
+  return out;
+}
+
+async function storedPrices(env) {
+  if (!env.KNOWN) return {};
+  return (await env.KNOWN.get(KV_PRICES, "json")) || {};
+}
+
+async function knownMap(env) {
+  return cached("known", KNOWN_TTL, async () => {
+    const { sync } = await settings(env);
+    const [stored, live] = await Promise.all([
+      storedPrices(env).catch(() => ({})),
+      sync ? currentPrices().catch(() => ({})) : {},
+    ]);
+    return JSON.stringify({ ...BUNDLED, ...stored, ...live });
+  });
+}
+
+async function refresh(env, { force = false } = {}) {
+  if (!env.KNOWN) return { skipped: "нет KV" };
+  const s = await readSettings(env);
+  if (!s.sync && !force) return { skipped: "обновление выключено" };
+  const [stored, live] = await Promise.all([storedPrices(env), currentPrices()]);
+  const added = Object.entries(live).filter(([k, v]) => stored[k] !== v && BUNDLED[k] !== v);
+  if (added.length) await env.KNOWN.put(KV_PRICES, JSON.stringify({ ...stored, ...live }));
+  await saveSettings(env, { lastRefreshAt: new Date().toISOString(), lastRefreshAdded: added.length });
+  if (added.length) console.log("Новые цены:", added);
+  return { added: added.length };
+}
+
+async function status(env) {
+  const [s, stored] = await Promise.all([readSettings(env), storedPrices(env)]);
+  return {
+    sync: s.sync,
+    changedAt: s.changedAt,
+    lastRefreshAt: s.lastRefreshAt,
+    lastRefreshAdded: s.lastRefreshAdded,
+    knownBundled: Object.keys(BUNDLED).length,
+    knownStored: Object.keys(stored).length,
+    adminConfigured: Boolean(env.ADMIN_TOKEN),
+  };
+}
+
+// ---------- админка ----------
+
+async function sameText(a, b) {
+  const enc = new TextEncoder();
+  const [x, y] = await Promise.all([
+    crypto.subtle.digest("SHA-256", enc.encode(a)),
+    crypto.subtle.digest("SHA-256", enc.encode(b)),
+  ]);
+  return crypto.subtle.timingSafeEqual(x, y);
+}
+
+async function authorized(request, env) {
+  if (!env.ADMIN_TOKEN) return false;
+  const h = request.headers.get("Authorization") || "";
+  const token = h.startsWith("Bearer ") ? h.slice(7) : "";
+  return token.length > 0 && (await sameText(token, env.ADMIN_TOKEN));
+}
+
+async function admin(request, env, path) {
+  if (request.method !== "POST") return json({ error: "Нужен POST" }, 405);
+  if (!env.ADMIN_TOKEN) return json({ error: "ADMIN_TOKEN не задан на сервере" }, 503);
+  if (!(await authorized(request, env))) return json({ error: "Неверный токен" }, 401);
+  if (!env.KNOWN) return json({ error: "Нет хранилища KV" }, 503);
+
+  if (path === "/api/admin/sync") {
+    const body = await request.json().catch(() => ({}));
+    if (typeof body.enabled !== "boolean") return json({ error: "Нужно поле enabled: true/false" }, 400);
+    await saveSettings(env, { sync: body.enabled, changedAt: new Date().toISOString() });
+    return json(await status(env));
+  }
+  if (path === "/api/admin/refresh") {
+    try {
+      const r = await refresh(env, { force: true });
+      return json({ ...r, ...(await status(env)) });
+    } catch (e) {
+      return json({ error: String(e.message || e) }, 502);
+    }
+  }
+  if (path === "/api/admin/check") return json(await status(env));
+  return json({ error: "Не найдено" }, 404);
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const path = url.pathname;
+    if (path.startsWith("/api/admin/")) return admin(request, env, path);
+    if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
+    if (path === "/api/search") return search(url, ctx);
+    if (path === "/api/known") return json(await knownMap(env), 200, KNOWN_TTL);
+    if (path === "/api/status") return json(await status(env));
+    return env.ASSETS.fetch(request);
+  },
+  async scheduled(_event, env, ctx) {
+    ctx.waitUntil(refresh(env).catch(e => console.error("refresh:", e)));
+  },
+};

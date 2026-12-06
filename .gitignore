@@ -1,0 +1,4 @@
+.dev.vars
+ADMIN_TOKEN.txt
+node_modules
+.wrangler
