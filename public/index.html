@@ -94,23 +94,37 @@
 
   <details>
     <summary>Как считается цена</summary>
-    <p>Формула восстановлена по данным текущего ивента (около 100 аукционов). Сайт её не публикует.</p>
+    <p>Формула восстановлена по данным текущего ивента (120 аукционов, 92 игры). Сайт её не публикует.</p>
     <p><code>Цена = T(часы HLTB) + P(параметры игры)</code>. Время HLTB берётся из категории Main Story, как в поиске на сайте.</p>
-    <p>Если игра уже выпадала на ивенте, показывается <b>точная цена</b>: она одинакова для всех стримеров. Иначе это оценка <code>≈ 5.39·ч + 0.00215·ч²</code>. У половины игр ошибка до 4%, у 80% до 8%.</p>
-    <p><b>Быстрое прохождение.</b> Стартовая цена — это потолок. Часы, которые вы не доиграли до HLTB, вычитаются по кривой времени <code>T(x) ≈ 2.04·x + 0.046·x²</code>:</p>
+    <p>Если игра уже выпадала на ивенте, показывается <b>точная цена</b>: она одинакова для всех стримеров. Иначе это оценка:</p>
+    <p><code>≈ 6.15 − 5.79·√ч + 6.66·ч − 0.016·ч²</code>, но не меньше 5,<br>
+      плюс <code>0.53·ч</code> за теги platform / puzzle / side / point-and-click и <code>0.32·ч</code> за strategy / tactical / turn-based.<br>
+      На проверке у половины игр ошибка до 5%, у 80% до 10%.</p>
+    <p><b>Быстрое прохождение.</b> Стартовая цена — это потолок. Часы, которые вы не доиграли до HLTB, вычитаются по кривой времени T. Каждый следующий час стоит дороже:</p>
     <table>
-      <tr><th>Часы</th><th>≈ крон за час</th></tr>
-      <tr><td>0–5</td><td>2.3</td></tr><tr><td>5–10</td><td>2.8</td></tr>
-      <tr><td>10–20</td><td>3.3</td></tr><tr><td>20–25</td><td>3.8</td></tr><tr><td>25+</td><td>5.5</td></tr>
+      <tr><th>Часы</th><th>крон за час</th></tr>
+      <tr><td>0–10</td><td>2.85</td></tr><tr><td>10–20</td><td>3.25</td></tr>
+      <tr><td>20–25</td><td>3.8</td></tr><tr><td>25+</td><td>5.6</td></tr>
     </table>
-    <p>Для игр короче примерно 4.5 ч эту скидку не применяли. Дроп отнимает 50% стартовой цены, с округлением вверх. Фильм всегда стоит 20 крон.</p>
+    <p>В 95% случаев так посчитанная награда совпадает с начисленной с точностью до 2 крон. Игры короче 5 ч по HLTB за быстрое прохождение не теряют ничего. Дроп отнимает 50% стартовой цены, с округлением вверх. Фильм всегда стоит 20 крон.</p>
   </details>
 </div>
 
 <script>
-const T = x => 2.04 * x + 0.0459 * x * x;
-const estimate = h => Math.round(5.39 * h + 0.00215 * h * h);
-const SHORT = 4.5;
+// Оценка времени: крон за час растёт ступенями (0–10, 10–20, 20–25, 25+ ч).
+const T_STEPS = [[0, 2.85], [10, 3.25], [20, 3.8], [25, 5.6]];
+const T = x => T_STEPS.reduce((s, [from, rate], i) => {
+  const to = i + 1 < T_STEPS.length ? T_STEPS[i + 1][0] : Infinity;
+  return s + rate * Math.max(0, Math.min(x, to) - from);
+}, 0);
+const PLATFORM_TAGS = ['platform', 'puzzle', 'side', 'point-and-click', 'hidden-object'];
+const STRATEGY_TAGS = ['strategy/tactical', 'strategy', 'tactical', 'turn-based'];
+const genreBonus = (genres = []) =>
+  (genres.some(t => PLATFORM_TAGS.includes(t)) ? 0.5319 : 0) +
+  (genres.some(t => STRATEGY_TAGS.includes(t)) ? 0.3218 : 0);
+const estimate = (h, genres) => Math.max(5, Math.round(
+  6.1478 - 5.7939 * Math.sqrt(h) + 6.6588 * h - 0.016 * h * h + genreBonus(genres) * h));
+const SHORT = 5;
 let KNOWN = {};
 fetch('/api/known').then(r => r.json()).then(k => { KNOWN = k; }).catch(() => {});
 
@@ -129,7 +143,7 @@ const img = (u, cls = '') => u ? `<img src="${esc(u)}" alt="" loading="lazy" ref
 function priceOf(g) {
   if (!g.seconds) return null;
   const k = KNOWN[String(g.hltbId)];
-  return k ? { value: k, exact: true } : { value: estimate(g.seconds / 3600), exact: false };
+  return k ? { value: k, exact: true } : { value: estimate(g.seconds / 3600, g.genres), exact: false, genre: genreBonus(g.genres) > 0 };
 }
 
 q.addEventListener('input', () => {
@@ -190,14 +204,14 @@ function select(g) {
       <p class="warn">У игры нет времени Main Story на HLTB. Заказать её по правилам нельзя.</p></div></div>`;
     card.classList.add('show'); return;
   }
-  const lo = Math.round(p.value * 0.92), hi = Math.round(p.value * 1.08);
+  const lo = Math.round(p.value * 0.9), hi = Math.round(p.value * 1.1);
   card.innerHTML = `
     <div class="head">${img(g.imageUrl)}
       <div><h2>${esc(g.name)}</h2>
         <div class="tags">${g.releaseYear ?? '—'} · HLTB ${fmtH(g.seconds)}${g.genres?.length ? ' · ' + esc(g.genres.join(', ')) : ''}</div>
         <div class="price"><span class="big">${p.exact ? '' : '≈'}${p.value}</span><span>крон</span>
           ${p.exact ? '<span class="badge exact">точная цена: игра уже была на ивенте</span>'
-                    : `<span class="badge">оценка, обычно ${lo}–${hi}</span>`}</div>
+                    : `<span class="badge">оценка, обычно ${lo}–${hi}${p.genre ? ', с бонусом за жанр' : ''}</span>`}</div>
         ${h > 30 ? '<div class="warn">Игра длиннее 30 ч: стример может её реролльнуть.</div>' : ''}
       </div>
     </div>
@@ -211,7 +225,7 @@ function select(g) {
       <div class="row"><input type="range" id="x" min="0" max="${(h * 1.2).toFixed(2)}" step="0.25" value="${h.toFixed(2)}">
         <span class="hours" id="xh"></span></div>
       <div class="result-line" id="xr"></div>
-      ${h < SHORT ? '<p class="note">Игра короче ~4.5 ч: на ивенте за быстрое прохождение таких игр не штрафовали.</p>' : ''}
+      ${h < SHORT ? '<p class="note">Игра короче 5 ч по HLTB: за быстрое прохождение таких игр крон не снимают.</p>' : ''}
     </div>
     <div class="sec mods">
       <h3>Эффекты</h3>
