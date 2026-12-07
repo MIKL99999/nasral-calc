@@ -94,14 +94,16 @@
 
   <details>
     <summary>Как считается цена</summary>
-    <p>Формула восстановлена по данным текущего ивента (139 аукционов, 103 игры). Сайт её не публикует.</p>
-    <p><code>Цена = T(часы HLTB) + P(параметры игры)</code>. Время HLTB берётся из категории Main Story, как в поиске на сайте.</p>
+    <p>Формула восстановлена по данным текущего ивента (106 игр). Сайт её не публикует.</p>
+    <p><code>Цена = оценка времени + остальные показатели игры</code>: так сказано в описании эффектов «Зелье Петри» и «Половинчатый». Оценка времени — это 70–80% цены. Время HLTB берётся из категории Main Story, как в поиске на сайте.</p>
     <p>Если игра уже выпадала на ивенте, показывается <b>точная цена</b>: она одинакова для всех стримеров. Иначе это оценка:</p>
-    <p><code>≈ 6.5 − 5.96·√ч + 6.68·ч − 0.0146·ч²</code>, но не меньше 5,<br>
-      плюс <code>0.52·ч</code> за теги platform / puzzle / side / point-and-click и <code>0.36·ч</code> за strategy / tactical / turn-based,<br>
-      минус <code>0.12·ч</code> за каждые 10 лет после 2010 года (старые игры чуть дороже, новые чуть дешевле).<br>
-      На проверке у половины игр ошибка до 4%, у 80% до 10%.</p>
-    <p><b>Быстрое прохождение.</b> Стартовая цена — это потолок. Часы, которые вы не доиграли до HLTB, вычитаются по кривой времени T. Каждый следующий час стоит дороже:</p>
+    <p><code>≈ 6.09 − 4.37·√ч + 6.14·ч − 0.0009·ч²</code>, но не меньше 5,<br>
+      минус <code>0.58·ч·(доля_прошедших − 0.31)</code>: чем реже игру допроходят на HLTB, тем она дороже,<br>
+      плюс <code>0.065·ч·(ln(бэклог) − 7.5)</code>: популярные игры чуть дороже,<br>
+      минус <code>0.14·ч</code> за каждые 10 баллов оценки HLTB выше 75.<br>
+      Доля прошедших, бэклог и оценка берутся со страницы игры на HLTB. Если HLTB недоступен, используется запасная формула по часам, жанру и году.<br>
+      На проверке у половины игр ошибка до 3.5%, средняя около 6.5%.</p>
+    <p><b>Быстрое прохождение.</b> Стартовая цена — это потолок. Часы, которые вы не доиграли до HLTB, вычитаются по отдельной шкале. Каждый следующий час стоит дороже:</p>
     <table>
       <tr><th>Часы</th><th>крон за час</th></tr>
       <tr><td>0–10</td><td>2.85</td></tr><tr><td>10–20</td><td>3.25</td></tr>
@@ -125,8 +127,27 @@ const genreBonus = (genres = []) =>
   (genres.some(t => STRATEGY_TAGS.includes(t)) ? 0.3647 : 0);
 // Год выпуска: −0.1213·ч за каждые 10 лет после 2010 (без года считаем 2010).
 const yearBonus = year => Number.isFinite(year) ? -0.1213 * (year - 2010) / 10 : 0;
+// Запасная оценка: часы, жанр и год (если HLTB недоступен).
 const estimate = (h, genres, year) => Math.max(5, Math.round(
   6.4974 - 5.9557 * Math.sqrt(h) + 6.6817 * h - 0.0146 * h * h + (genreBonus(genres) + yearBonus(year)) * h));
+// Основная оценка: часы + статистика HLTB (доля прошедших, бэклог, оценка).
+const estimateHltb = (h, st) => {
+  const comp = st.countComp / Math.max(st.countTotal, 1);
+  const blog = Math.log1p(st.countBacklog);
+  const score = st.reviewScore || 75;
+  return Math.max(5, Math.round(6.0944 - 4.3669 * Math.sqrt(h) + 6.1443 * h - 0.0009 * h * h
+    + h * (-0.5804 * (comp - 0.31) + 0.0646 * (blog - 7.5) - 0.143 * (score - 75) / 10)));
+};
+const HLTB = {};  // id -> статистика или null, если не удалось получить
+async function loadHltb(id) {
+  if (id in HLTB) return HLTB[id];
+  try {
+    const r = await fetch('/api/hltb?id=' + id);
+    const d = await r.json();
+    HLTB[id] = r.ok && d.countTotal > 0 ? d : null;
+  } catch { HLTB[id] = null; }
+  return HLTB[id];
+}
 const SHORT = 5;
 let KNOWN = {};
 fetch('/api/known').then(r => r.json()).then(k => { KNOWN = k; }).catch(() => {});
@@ -146,7 +167,10 @@ const img = (u, cls = '') => u ? `<img src="${esc(u)}" alt="" loading="lazy" ref
 function priceOf(g) {
   if (!g.seconds) return null;
   const k = KNOWN[String(g.hltbId)];
-  return k ? { value: k, exact: true } : { value: estimate(g.seconds / 3600, g.genres, g.releaseYear), exact: false, genre: genreBonus(g.genres) > 0 };
+  if (k) return { value: k, exact: true };
+  const h = g.seconds / 3600, st = HLTB[g.hltbId];
+  return st ? { value: estimateHltb(h, st), exact: false, hltb: true }
+            : { value: estimate(h, g.genres, g.releaseYear), exact: false, genre: genreBonus(g.genres) > 0 };
 }
 
 q.addEventListener('input', () => {
@@ -198,6 +222,11 @@ function paint() {
 function select(g) {
   list.innerHTML = ''; items = [];
   const p = priceOf(g);
+  // Для оценки подгружаем статистику HLTB и пересчитываем карточку, когда она придёт.
+  if (p && !p.exact && !(g.hltbId in HLTB)) {
+    loadHltb(g.hltbId).then(st => { if (st && card.dataset.id === String(g.hltbId)) select(g); });
+  }
+  card.dataset.id = String(g.hltbId);
   const h = (g.seconds || 0) / 3600;
   const blocked = (g.unavailableFor || []).map(u =>
     `<li>${esc(u.playerName)}: ${u.reason === 'previous-event' ? 'проходил(а) в «' + esc(u.eventName) + '»' : 'уже была в этом ивенте'}</li>`).join('');
@@ -214,14 +243,14 @@ function select(g) {
         <div class="tags">${g.releaseYear ?? '—'} · HLTB ${fmtH(g.seconds)}${g.genres?.length ? ' · ' + esc(g.genres.join(', ')) : ''}</div>
         <div class="price"><span class="big">${p.exact ? '' : '≈'}${p.value}</span><span>крон</span>
           ${p.exact ? '<span class="badge exact">точная цена: игра уже была на ивенте</span>'
-                    : `<span class="badge">оценка, обычно ${lo}–${hi}${p.genre ? ', с бонусом за жанр' : ''}</span>`}</div>
+                    : `<span class="badge">оценка, обычно ${lo}–${hi}${p.hltb ? ', по данным HLTB' : (g.hltbId in HLTB ? ', без данных HLTB' : ', уточняется…')}</span>`}</div>
         ${h > 30 ? '<div class="warn">Игра длиннее 30 ч: стример может её реролльнуть.</div>' : ''}
       </div>
     </div>
     <div class="grid">
       <div class="stat"><b>${(p.value / h).toFixed(2)}</b><span>крон за час HLTB</span></div>
       <div class="stat bad"><b>−${Math.ceil(p.value / 2)}</b><span>при дропе (50%)</span></div>
-      <div class="stat"><b>${Math.round(T(h))}</b><span>из них «оценка времени»</span></div>
+      <div class="stat"><b>${h < SHORT ? 0 : Math.round(T(h))}</b><span>можно потерять за быстрое прохождение</span></div>
     </div>
     <div class="sec">
       <h3>Если пройти быстрее HLTB</h3>

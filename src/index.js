@@ -2,6 +2,7 @@
 // - статика (public/) отдаётся через ASSETS;
 // - /api/search проксирует поиск игр nasral.pro (их API не пускает браузеры с чужих доменов);
 // - /api/known отдаёт точные цены игр, которые уже выпадали на ивенте;
+// - /api/hltb отдаёт статистику игры с HLTB (прошли / всего / бэклог / оценка) для оценки цены;
 // - cron раз в 15 минут запоминает стартовые цены игр, которые сейчас проходят стримеры (KV);
 // - /admin и /api/admin/* включают и выключают обновление цен с nasral.pro (нужен ADMIN_TOKEN).
 import BUNDLED from "./known.json";
@@ -73,6 +74,50 @@ async function search(url, ctx) {
       return text;
     });
     const res = json(body, 200, SEARCH_TTL);
+    ctx.waitUntil(edge.put(cacheKey, res.clone()));
+    return res;
+  } catch (e) {
+    return json({ error: String(e.message || e) }, 502);
+  }
+}
+
+// ---------- статистика HLTB ----------
+// Для оценки цены нужны данные со страницы игры на HLTB: сколько игроков её прошли,
+// сколько всего её добавили, размер бэклога и оценка. Берём их из __NEXT_DATA__ страницы.
+
+const HLTB_TTL = 86400;
+const HLTB_UA = {
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36",
+  Accept: "text/html",
+};
+
+async function hltb(url, ctx) {
+  const id = url.searchParams.get("id") || "";
+  if (!/^\d{1,9}$/.test(id)) return json({ error: "Нужен числовой id" }, 400);
+
+  const cacheKey = new Request(`https://cache.local/hltb?id=${id}`);
+  const edge = caches.default;
+  const hit = await edge.match(cacheKey);
+  if (hit) return hit;
+
+  try {
+    const body = await cached("h:" + id, HLTB_TTL, async () => {
+      const r = await fetch(`https://howlongtobeat.com/game/${id}`, { headers: HLTB_UA });
+      if (!r.ok) throw new Error(`HLTB ответил ${r.status}`);
+      const html = await r.text();
+      const m = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+      const g = m && JSON.parse(m[1])?.props?.pageProps?.game?.data?.game?.[0];
+      if (!g) throw new Error("на странице HLTB нет данных игры");
+      const num = v => (Number.isFinite(v) ? v : 0);
+      return JSON.stringify({
+        id: Number(id),
+        countComp: num(g.count_comp),
+        countTotal: num(g.count_total),
+        countBacklog: num(g.count_backlog),
+        reviewScore: num(g.review_score),
+      });
+    });
+    const res = json(body, 200, HLTB_TTL);
     ctx.waitUntil(edge.put(cacheKey, res.clone()));
     return res;
   } catch (e) {
@@ -185,6 +230,7 @@ export default {
     if (path.startsWith("/api/admin/")) return admin(request, env, path);
     if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
     if (path === "/api/search") return search(url, ctx);
+    if (path === "/api/hltb") return hltb(url, ctx);
     if (path === "/api/known") return json(await knownMap(env), 200, KNOWN_TTL);
     if (path === "/api/status") return json(await status(env));
     return env.ASSETS.fetch(request);
