@@ -94,12 +94,13 @@
 
   <details>
     <summary>Как считается цена</summary>
-    <p>Формула восстановлена по данным текущего ивента (120 аукционов, 92 игры). Сайт её не публикует.</p>
+    <p>Формула восстановлена по данным текущего ивента (139 аукционов, 103 игры). Сайт её не публикует.</p>
     <p><code>Цена = T(часы HLTB) + P(параметры игры)</code>. Время HLTB берётся из категории Main Story, как в поиске на сайте.</p>
     <p>Если игра уже выпадала на ивенте, показывается <b>точная цена</b>: она одинакова для всех стримеров. Иначе это оценка:</p>
-    <p><code>≈ 6.15 − 5.79·√ч + 6.66·ч − 0.016·ч²</code>, но не меньше 5,<br>
-      плюс <code>0.53·ч</code> за теги platform / puzzle / side / point-and-click и <code>0.32·ч</code> за strategy / tactical / turn-based.<br>
-      На проверке у половины игр ошибка до 5%, у 80% до 10%.</p>
+    <p><code>≈ 6.5 − 5.96·√ч + 6.68·ч − 0.0146·ч²</code>, но не меньше 5,<br>
+      плюс <code>0.52·ч</code> за теги platform / puzzle / side / point-and-click и <code>0.36·ч</code> за strategy / tactical / turn-based,<br>
+      минус <code>0.12·ч</code> за каждые 10 лет после 2010 года (старые игры чуть дороже, новые чуть дешевле).<br>
+      На проверке у половины игр ошибка до 4%, у 80% до 10%.</p>
     <p><b>Быстрое прохождение.</b> Стартовая цена — это потолок. Часы, которые вы не доиграли до HLTB, вычитаются по кривой времени T. Каждый следующий час стоит дороже:</p>
     <table>
       <tr><th>Часы</th><th>крон за час</th></tr>
@@ -120,10 +121,12 @@ const T = x => T_STEPS.reduce((s, [from, rate], i) => {
 const PLATFORM_TAGS = ['platform', 'puzzle', 'side', 'point-and-click', 'hidden-object'];
 const STRATEGY_TAGS = ['strategy/tactical', 'strategy', 'tactical', 'turn-based'];
 const genreBonus = (genres = []) =>
-  (genres.some(t => PLATFORM_TAGS.includes(t)) ? 0.5319 : 0) +
-  (genres.some(t => STRATEGY_TAGS.includes(t)) ? 0.3218 : 0);
-const estimate = (h, genres) => Math.max(5, Math.round(
-  6.1478 - 5.7939 * Math.sqrt(h) + 6.6588 * h - 0.016 * h * h + genreBonus(genres) * h));
+  (genres.some(t => PLATFORM_TAGS.includes(t)) ? 0.5177 : 0) +
+  (genres.some(t => STRATEGY_TAGS.includes(t)) ? 0.3647 : 0);
+// Год выпуска: −0.1213·ч за каждые 10 лет после 2010 (без года считаем 2010).
+const yearBonus = year => Number.isFinite(year) ? -0.1213 * (year - 2010) / 10 : 0;
+const estimate = (h, genres, year) => Math.max(5, Math.round(
+  6.4974 - 5.9557 * Math.sqrt(h) + 6.6817 * h - 0.0146 * h * h + (genreBonus(genres) + yearBonus(year)) * h));
 const SHORT = 5;
 let KNOWN = {};
 fetch('/api/known').then(r => r.json()).then(k => { KNOWN = k; }).catch(() => {});
@@ -143,7 +146,7 @@ const img = (u, cls = '') => u ? `<img src="${esc(u)}" alt="" loading="lazy" ref
 function priceOf(g) {
   if (!g.seconds) return null;
   const k = KNOWN[String(g.hltbId)];
-  return k ? { value: k, exact: true } : { value: estimate(g.seconds / 3600, g.genres), exact: false, genre: genreBonus(g.genres) > 0 };
+  return k ? { value: k, exact: true } : { value: estimate(g.seconds / 3600, g.genres, g.releaseYear), exact: false, genre: genreBonus(g.genres) > 0 };
 }
 
 q.addEventListener('input', () => {
