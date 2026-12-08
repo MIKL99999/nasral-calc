@@ -94,15 +94,16 @@
 
   <details>
     <summary>Как считается цена</summary>
-    <p>Формула восстановлена по данным текущего ивента (106 игр). Сайт её не публикует.</p>
+    <p>Формула восстановлена по данным текущего ивента (118 игр). Сайт её не публикует.</p>
     <p><code>Цена = оценка времени + остальные показатели игры</code>: так сказано в описании эффектов «Зелье Петри» и «Половинчатый». Оценка времени — это 70–80% цены. Время HLTB берётся из категории Main Story, как в поиске на сайте.</p>
     <p>Если игра уже выпадала на ивенте, показывается <b>точная цена</b>: она одинакова для всех стримеров. Иначе это оценка:</p>
-    <p><code>≈ 6.09 − 4.37·√ч + 6.14·ч − 0.0009·ч²</code>, но не меньше 5,<br>
-      минус <code>0.58·ч·(доля_прошедших − 0.31)</code>: чем реже игру допроходят на HLTB, тем она дороже,<br>
-      плюс <code>0.065·ч·(ln(бэклог) − 7.5)</code>: популярные игры чуть дороже,<br>
-      минус <code>0.14·ч</code> за каждые 10 баллов оценки HLTB выше 75.<br>
+    <p><code>≈ 5.88 − 4.02·√ч + 6.02·ч</code>, но не меньше 5,<br>
+      минус <code>0.56·ч·(доля_прошедших − 0.31)</code>, доля ограничена 0.15–0.5: чем реже игру допроходят на HLTB, тем она дороже,<br>
+      плюс <code>0.074·ч·(ln(бэклог) − 7.5)</code>: популярные игры чуть дороже,<br>
+      минус <code>0.18·ч</code> за каждые 10 баллов оценки HLTB выше 75,<br>
+      плюс <code>0.25·ч</code> за теги strategy / tactical / turn-based.<br>
       Доля прошедших, бэклог и оценка берутся со страницы игры на HLTB. Если HLTB недоступен, используется запасная формула по часам, жанру и году.<br>
-      На проверке у половины игр ошибка до 3.5%, средняя около 6.5%.</p>
+      На проверке у половины игр ошибка до 3.5%, средняя около 6%.</p>
     <p><b>Быстрое прохождение.</b> Стартовая цена — это потолок. Часы, которые вы не доиграли до HLTB, вычитаются по отдельной шкале. Каждый следующий час стоит дороже:</p>
     <table>
       <tr><th>Часы</th><th>крон за час</th></tr>
@@ -122,21 +123,22 @@ const T = x => T_STEPS.reduce((s, [from, rate], i) => {
 }, 0);
 const PLATFORM_TAGS = ['platform', 'puzzle', 'side', 'point-and-click', 'hidden-object'];
 const STRATEGY_TAGS = ['strategy/tactical', 'strategy', 'tactical', 'turn-based'];
+const isStrategy = (genres = []) => genres.some(t => STRATEGY_TAGS.includes(t));
 const genreBonus = (genres = []) =>
-  (genres.some(t => PLATFORM_TAGS.includes(t)) ? 0.5177 : 0) +
-  (genres.some(t => STRATEGY_TAGS.includes(t)) ? 0.3647 : 0);
-// Год выпуска: −0.1213·ч за каждые 10 лет после 2010 (без года считаем 2010).
-const yearBonus = year => Number.isFinite(year) ? -0.1213 * (year - 2010) / 10 : 0;
+  (genres.some(t => PLATFORM_TAGS.includes(t)) ? 0.5162 : 0) + (isStrategy(genres) ? 0.3969 : 0);
+// Год выпуска: −0.1075·ч за каждые 10 лет после 2010 (без года считаем 2010).
+const yearBonus = year => Number.isFinite(year) ? -0.1075 * (year - 2010) / 10 : 0;
 // Запасная оценка: часы, жанр и год (если HLTB недоступен).
 const estimate = (h, genres, year) => Math.max(5, Math.round(
-  6.4974 - 5.9557 * Math.sqrt(h) + 6.6817 * h - 0.0146 * h * h + (genreBonus(genres) + yearBonus(year)) * h));
-// Основная оценка: часы + статистика HLTB (доля прошедших, бэклог, оценка).
-const estimateHltb = (h, st) => {
-  const comp = st.countComp / Math.max(st.countTotal, 1);
+  6.8187 - 6.0443 * Math.sqrt(h) + 6.669 * h - 0.0144 * h * h + (genreBonus(genres) + yearBonus(year)) * h));
+// Основная оценка: часы + статистика HLTB (доля прошедших, бэклог, оценка) + стратегии.
+const estimateHltb = (h, st, genres) => {
+  const comp = Math.min(0.5, Math.max(0.15, st.countComp / Math.max(st.countTotal, 1)));
   const blog = Math.log1p(st.countBacklog);
   const score = st.reviewScore || 75;
-  return Math.max(5, Math.round(6.0944 - 4.3669 * Math.sqrt(h) + 6.1443 * h - 0.0009 * h * h
-    + h * (-0.5804 * (comp - 0.31) + 0.0646 * (blog - 7.5) - 0.143 * (score - 75) / 10)));
+  return Math.max(5, Math.round(5.8774 - 4.0173 * Math.sqrt(h) + 6.0168 * h + 0.0002 * h * h
+    + h * (-0.5608 * (comp - 0.31) + 0.0739 * (blog - 7.5) - 0.1802 * (score - 75) / 10
+           + (isStrategy(genres) ? 0.2518 : 0))));
 };
 const HLTB = {};  // id -> статистика или null, если не удалось получить
 async function loadHltb(id) {
@@ -169,7 +171,7 @@ function priceOf(g) {
   const k = KNOWN[String(g.hltbId)];
   if (k) return { value: k, exact: true };
   const h = g.seconds / 3600, st = HLTB[g.hltbId];
-  return st ? { value: estimateHltb(h, st), exact: false, hltb: true }
+  return st ? { value: estimateHltb(h, st, g.genres), exact: false, hltb: true }
             : { value: estimate(h, g.genres, g.releaseYear), exact: false, genre: genreBonus(g.genres) > 0 };
 }
 

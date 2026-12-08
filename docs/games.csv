@@ -20,88 +20,100 @@ Tekken 8;4,16;2024;82;24;22;-8;0;0,37;963;fighting
 Yume Nikki;5,03;2004;75;24;28;+17;14;0,18;2231;top-down, adventure
 Quake III Arena;5,06;1999;81;28;27;-4;14;0,18;2652;first-person, shooter
 Iron Blight;5,07;2026;80;22;25;+14;14;0,39;11;action
-Shrek 2;5,08;2004;66;26;26;+0;14;0,65;219;action, adventure
+Shrek 2;5,08;2004;66;26;27;+4;14;0,65;219;action, adventure
 Machinarium;5,14;2009;77;29;28;-3;15;0,30;6738;point-and-click, adventure
 Squirrel with a Gun;5,43;2024;67;29;30;+3;15;0,12;1089;action, adventure
 How to Fish;5,54;2026;75;24;28;+17;16;0,50;142;action, simulation
 Vivisector: Beast Within;5,98;2006;66;32;31;-3;17;0,47;22;first-person, shooter
+Resident Evil 3;6,01;2020;75;34;32;-6;17;0,49;9799;third-person, horror, shooter, survival
 Dawg Game;6,16;2025;95;26;27;+4;18;0,76;2;action, adventure, simulation
-Getting Over It with Bennett Foddy;6,26;2017;72;45;35;-22;18;0,14;4668;side, action, strategy
+Getting Over It with Bennett Foddy;6,26;2017;72;45;36;-20;18;0,14;4668;side, action, strategy
 Serious Sam: The First Encounter;6,39;2001;75;36;35;-3;18;0,17;3557;first-person, third-person, shooter
 Gun;6,67;2005;76;36;35;-3;19;0,40;1118;third-person, action, adventure, shooter
 The Mercury Man;6,70;2018;75;36;35;-3;19;0,21;62;adventure
-Call of Duty 4: Modern Warfare;6,89;2007;81;34;35;+3;20;0,66;3023;first-person, shooter
+Call of Duty 4: Modern Warfare;6,89;2007;81;34;36;+6;20;0,66;3023;first-person, shooter
 Postal 2;7,01;2003;72;39;39;+0;20;0,20;6568;first-person, shooter
-Harry Potter and the Chamber of Secrets;7,03;2002;71;37;36;-3;20;0,66;595;action, adventure
+Harry Potter and the Chamber of Secrets;7,03;2002;71;37;37;+0;20;0,66;595;action, adventure
 Call of Duty: Black Ops;7,12;2010;79;36;37;+3;20;0,63;3585;first-person, action, shooter
 Metal Gear Rising: Revengeance;7,21;2013;83;41;38;-7;21;0,38;10858;action, hack-and-slash
 Sifu;7,73;2022;80;43;42;-2;22;0,24;6984;action
+Advent Rising;7,97;2005;67;44;44;+0;23;0,19;687;third-person, action-adventure
 The End Is Nigh;8,29;2017;77;46;45;-2;24;0,14;1767;action, adventure
 Dispatch;8,55;2025;87;35;43;+23;24;0,61;2080;action, adventure, management
-Portal 2;8,58;2011;90;50;45;-10;24;0,51;25748;first-person, real-time, platform, puzzle
+Portal 2;8,58;2011;90;50;44;-12;24;0,51;25748;first-person, real-time, platform, puzzle
 Star Wars: Republic Commando;8,74;2005;76;46;48;+4;25;0,20;7401;first-person, action, shooter
 DeathSpank;8,88;2010;74;44;48;+9;25;0,25;1392;action
-Super Meat Boy;9,17;2010;79;55;51;-7;26;0,18;14968;side, platform
+Super Meat Boy;9,17;2010;79;55;50;-9;26;0,18;14968;side, platform
 Silent Hill 4: The Room;9,20;2004;72;49;49;+0;26;0,40;1288;third-person, horror, survival
-Binary Domain;9,25;2012;76;49;51;+4;26;0,21;6888;tactical, third-person, shooter
+Binary Domain;9,25;2012;76;49;53;+8;26;0,21;6888;tactical, third-person, shooter
 Prince of Persia: The Two Thrones;9,80;2005;78;55;53;-4;28;0,28;4430;action, adventure, platform
-Heavy Rain;9,99;2010;77;45;54;+20;28;0,43;7597;adventure, interactive-art
+Heavy Rain;9,99;2010;77;45;53;+18;28;0,43;7597;adventure, interactive-art
 Ninja Gaiden 2 Black;10,07;2025;78;55;52;-5;29;0,41;532;third-person, action, adventure, hack-and-slash
-Clive Barker's Undying;10,23;2001;76;54;54;+0;29;0,33;328;first-person, shooter
+Clive Barker's Undying;10,23;2001;76;54;53;-2;29;0,33;328;first-person, shooter
 The Saboteur;10,96;2009;74;56;59;+5;32;0,28;1784;action, open-world
 Hitman: Codename 47;10,98;2000;65;64;63;-2;32;0,13;6727;third-person, action, stealth
 Resident Evil Requiem;11,09;2026;89;53;55;+4;32;0,64;1746;first-person, third-person, horror, survival
-Frostpunk 2;11,55;2024;76;65;62;-5;34;0,21;897;real-time, strategy/tactical, survival
-Hitman: Blood Money;11,85;2006;82;67;65;-3;35;0,19;9995;third-person, shooter, strategy/tactical
+Frostpunk 2;11,55;2024;76;65;64;-2;34;0,21;897;real-time, strategy/tactical, survival
+Hitman: Blood Money;11,85;2006;82;67;67;+0;35;0,19;9995;third-person, shooter, strategy/tactical
 Devil May Cry 3: Dante's Awakening;11,92;2005;84;60;61;+2;35;0,43;1043;action, adventure, hack-and-slash
+Cairn;11,93;2026;85;54;60;+11;35;0,37;553;third-person, action, adventure, simulation
 The Ascent;11,98;2021;70;68;67;-1;35;0,13;5336;top-down, action, open-world, role-playing, shooter
 Street Racing Syndicate;12,07;2004;60;68;69;+1;35;0,07;1409;racing/driving
 Carmageddon TDR 2000;12,09;2000;58;69;68;-1;35;0,12;442;car-combat
-Dead Space;12,16;2023;83;62;65;+5;36;0,37;5773;third-person, horror, shooter, survival
-Vangers;12,26;1998;58;72;70;-3;36;0,03;476;action, adventure, racing/driving
+Dead Space;12,16;2023;83;62;64;+3;36;0,37;5773;third-person, horror, shooter, survival
+Prince of Persia: Warrior Within;12,23;2004;77;71;66;-7;36;0,29;4395;action, adventure, platform
+Vangers;12,26;1998;58;72;69;-4;36;0,03;476;action, adventure, racing/driving
+Naruto Shippuden: Ultimate Ninja Storm 2;12,35;2010;76;62;65;+5;36;0,44;1540;fighting
 Dishonored 2;12,53;2016;82;64;68;+6;37;0,29;14869;first-person, action, adventure, sandbox, stealth
 Silver;12,63;1999;69;71;69;-3;37;0,16;404;role-playing
-Inscryption;12,83;2021;86;69;68;-1;38;0,36;6811;card-game, horror, roguelike
-LEGO Batman: Legacy of the Dark Knight;12,97;2026;79;61;68;+11;38;0,36;636;action, adventure, open-world
-Catherine;13,20;2011;81;80;72;-10;39;0,25;6927;adventure, horror, platform, puzzle
+Inscryption;12,83;2021;86;69;67;-3;38;0,36;6811;card-game, horror, roguelike
+LEGO Batman: Legacy of the Dark Knight;12,97;2026;79;61;67;+10;38;0,36;636;action, adventure, open-world
+Catherine;13,20;2011;81;80;71;-11;39;0,25;6927;adventure, horror, platform, puzzle
 Silent Hill: Townfall;13,45;2026;72;70;71;+1;40;0,41;422;first-person, real-time, horror, survival
-Grand Theft Auto III: The Definitive Edition;13,73;2001;74;72;76;+6;41;0,33;9856;action, open-world
+Grand Theft Auto III: The Definitive Edition;13,73;2001;74;72;75;+4;41;0,33;9856;action, open-world
 Blasphemous;14,02;2019;80;79;77;-3;42;0,22;11949;side, action, platform
-The Last of Us Part I;14,31;2022;91;74;73;-1;42;0,52;4073;third-person, action, adventure, horror, shooter, survival
+The Last of Us Part I;14,31;2022;91;74;72;-3;42;0,52;4073;third-person, action, adventure, horror, shooter, survival
 Assassin's Creed;14,88;2007;70;83;81;-2;44;0,56;7986;third-person, real-time, action, adventure, sandbox, stealth
-Cronos: The New Dawn;15,08;2025;78;80;80;+0;45;0,37;785;third-person, horror, survival
-Sleeping Dogs;15,30;2012;82;79;82;+4;46;0,42;6594;third-person, action, shooter
+Cronos: The New Dawn;15,08;2025;78;80;79;-1;45;0,37;785;third-person, horror, survival
+Warhammer 40,000: Dawn of War II;15,13;2009;77;90;87;-3;45;0,19;5913;real-time, strategy/tactical
+Sleeping Dogs;15,30;2012;82;79;81;+3;46;0,42;6594;third-person, action, shooter
 Black Mesa;15,31;2020;83;78;83;+6;46;0,26;11780;first-person, shooter
-art of rally;16,23;2020;71;88;90;+2;49;0,16;1268;racing/driving
-Blade of Darkness;16,32;2001;78;87;89;+2;49;0,11;829;third-person, real-time, action, adventure
-Hard Truck 2: King of the Road;16,40;2000;80;88;82;-7;49;0,40;26;racing/driving
-Batman: Arkham Knight;17,20;2015;83;104;94;-10;52;0,35;20546;third-person, action, adventure, beat-em-up, open-world, puzzle, vehicular-combat
+art of rally;16,23;2020;71;88;89;+1;49;0,16;1268;racing/driving
+Blade of Darkness;16,32;2001;78;87;88;+1;49;0,11;829;third-person, real-time, action, adventure
+Hard Truck 2: King of the Road;16,40;2000;80;88;81;-8;49;0,40;26;racing/driving
+Outer Wilds;17,09;2019;90;90;90;+0;52;0,29;11475;first-person, action, adventure, open-world
+Batman: Arkham Knight;17,20;2015;83;104;93;-11;52;0,35;20546;third-person, action, adventure, beat-em-up, open-world, puzzle, vehicular-combat
 Assassin's Creed: Unity;17,21;2014;71;94;95;+1;52;0,41;8314;third-person, action, adventure, stealth
-Valor Mortis;18,57;2026;74;98;99;+1;56;0,29;228;first-person, action, role-playing
-Need for Speed: Most Wanted;20,17;2005;84;112;102;-9;62;0,66;826;open-world, racing/driving
-Shadowrun: Hong Kong;20,32;2015;77;123;114;-7;62;0,10;6124;isometric, turn-based, role-playing, strategy/tactical
-Tyranny;20,45;2016;77;116;114;-2;63;0,15;4797;top-down, real-time, role-playing
-Black Book;20,78;2021;72;116;119;+3;64;0,05;4253;adventure, card-game, role-playing
-XCOM: Chimera Squad;21,30;2020;72;123;122;-1;66;0,09;6140;turn-based, strategy/tactical
-Tokyo Xtreme Racer;21,35;2025;78;112;114;+2;66;0,20;184;racing/driving
-OMORI;21,43;2020;88;116;114;-2;66;0,31;4328;horror, role-playing
-Zero Parades: For Dead Spies;21,71;2026;81;121;115;-5;68;0,22;229;role-playing
-Diablo II: Resurrected;22,00;2021;80;120;118;-2;69;0,31;1304;isometric, action, role-playing
-Warcraft III: Reign of Chaos;22,07;2002;87;127;110;-13;69;0,70;443;real-time, strategy/tactical
-Vampire: The Masquerade - Bloodlines;22,38;2004;83;125;123;-2;70;0,21;5988;action, role-playing
-Hedon Bloodrite;22,59;2019;77;114;122;+7;71;0,15;151;first-person, adventure, shooter
-Queen's Domain;22,93;2026;84;117;120;+3;72;0,26;218;action, role-playing
-Hades;23,61;2020;88;134;128;-4;75;0,35;17689;isometric, action, hack-and-slash, roguelike, role-playing
-Mass Effect 2;24,61;2010;90;130;131;+1;79;0,47;11520;third-person, action, role-playing, shooter
-Ghost of Tsushima;25,16;2020;88;124;133;+7;81;0,50;8715;third-person, action, adventure, open-world
-Aliens: Dark Descent;25,29;2023;76;142;142;+0;82;0,09;2563;real-time, action, adventure, strategy/tactical
-Romancing SaGa 3;25,77;1995;76;148;143;-3;84;0,07;817;role-playing
-Cyberpunk 2077;26,16;2020;84;137;143;+4;87;0,41;19291;first-person, action, role-playing, shooter
-XCOM: Enemy Unknown;26,72;2012;84;150;148;-1;90;0,25;14403;turn-based, strategy/tactical
-Star Wolves;28,82;2004;76;155;161;+4;101;0,05;612;role-playing
-Clair Obscur: Expedition 33;29,31;2025;93;155;153;-1;104;0,53;6259;third-person, turn-based, action, role-playing
-Sekiro: Shadows Die Twice;30,23;2019;92;159;162;+2;109;0,38;11917;third-person, action, adventure
-Grand Theft Auto V;32,05;2013;87;168;173;+3;120;0,50;18064;first-person, third-person, action, open-world, racing/driving, shooter
-The Elder Scrolls V: Skyrim;35,34;2011;86;191;194;+2;138;0,38;17128;first-person, third-person, action, open-world, role-playing
-Gothic 1 Remake;36,84;2026;79;205;198;-3;146;0,33;368;third-person, action, adventure, open-world, role-playing
-Terraria;51,74;2011;87;286;291;+2;230;0,23;18447;side, action, adventure, open-world, role-playing, sandbox
+The Elder Scrolls IV: Oblivion Remastered;18,03;2025;80;99;97;-2;55;0,21;2847;first-person, third-person, action, open-world, role-playing
+Valor Mortis;18,57;2026;74;98;98;+0;56;0,29;228;first-person, action, role-playing
+Need for Speed: Most Wanted;20,17;2005;84;112;103;-8;62;0,66;826;open-world, racing/driving
+Shadowrun: Hong Kong;20,32;2015;77;123;118;-4;62;0,10;6124;isometric, turn-based, role-playing, strategy/tactical
+Tyranny;20,45;2016;77;116;113;-3;63;0,15;4797;top-down, real-time, role-playing
+Black Book;20,78;2021;72;116;117;+1;64;0,05;4253;adventure, card-game, role-playing
+Command & Conquer: Red Alert 3;20,94;2008;75;124;121;-2;65;0,16;3124;real-time, strategy
+XCOM: Chimera Squad;21,30;2020;72;123;126;+2;66;0,09;6140;turn-based, strategy/tactical
+Tokyo Xtreme Racer;21,35;2025;78;112;112;+0;66;0,20;184;racing/driving
+OMORI;21,43;2020;88;116;113;-3;66;0,31;4328;horror, role-playing
+Zero Parades: For Dead Spies;21,71;2026;81;121;113;-7;68;0,22;229;role-playing
+Diablo II: Resurrected;22,00;2021;80;120;117;-2;69;0,31;1304;isometric, action, role-playing
+Warcraft III: Reign of Chaos;22,07;2002;87;127;116;-9;69;0,70;443;real-time, strategy/tactical
+Vampire: The Masquerade - Bloodlines;22,38;2004;83;125;122;-2;70;0,21;5988;action, role-playing
+Hedon Bloodrite;22,59;2019;77;114;120;+5;71;0,15;151;first-person, adventure, shooter
+Queen's Domain;22,93;2026;84;117;118;+1;72;0,26;218;action, role-playing
+Hades;23,61;2020;88;134;126;-6;75;0,35;17689;isometric, action, hack-and-slash, roguelike, role-playing
+Mass Effect 2;24,61;2010;90;130;129;-1;79;0,47;11520;third-person, action, role-playing, shooter
+The Void;24,64;2009;78;123;135;+10;79;0,05;1984;
+Ghost of Tsushima;25,16;2020;88;124;132;+6;81;0,50;8715;third-person, action, adventure, open-world
+Aliens: Dark Descent;25,29;2023;76;142;147;+4;82;0,09;2563;real-time, action, adventure, strategy/tactical
+Romancing SaGa 3;25,77;1995;76;148;141;-5;84;0,07;817;role-playing
+Cyberpunk 2077;26,16;2020;84;137;142;+4;87;0,41;19291;first-person, action, role-playing, shooter
+XCOM: Enemy Unknown;26,72;2012;84;150;153;+2;90;0,25;14403;turn-based, strategy/tactical
+The Elder Scrolls IV: Oblivion;27,62;2006;83;148;149;+1;95;0,32;5451;first-person, action, open-world, role-playing, sandbox
+Star Wolves;28,82;2004;76;155;158;+2;101;0,05;612;role-playing
+Clair Obscur: Expedition 33;29,31;2025;93;155;158;+2;104;0,53;6259;third-person, turn-based, action, role-playing
+Sekiro: Shadows Die Twice;30,23;2019;92;159;160;+1;109;0,38;11917;third-person, action, adventure
+Yakuza 0 Director's Cut;30,94;2025;87;159;161;+1;113;0,27;422;action, adventure
+Grand Theft Auto V;32,05;2013;87;168;171;+2;120;0,50;18064;first-person, third-person, action, open-world, racing/driving, shooter
+The Elder Scrolls V: Skyrim;35,34;2011;86;191;192;+1;138;0,38;17128;first-person, third-person, action, open-world, role-playing
+Gothic 1 Remake;36,84;2026;79;205;196;-4;146;0,33;368;third-person, action, adventure, open-world, role-playing
+Terraria;51,74;2011;87;286;289;+1;230;0,23;18447;side, action, adventure, open-world, role-playing, sandbox
