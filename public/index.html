@@ -175,7 +175,7 @@ const img = (u, cls = '') => u ? `<img src="${esc(u)}" alt="" loading="lazy" ref
 
 function priceOf(g) {
   if (!g.seconds) return null;
-  const k = KNOWN[String(g.hltbId)];
+  const k = KNOWN['c' + g.id];  // id игры в каталоге nasral.pro
   if (k) return { value: k, exact: true };
   const h = g.seconds / 3600, st = HLTB[g.hltbId];
   return st ? { value: estimateHltb(h, st, g.genres, g.releaseYear), exact: false, hltb: true }
@@ -233,9 +233,9 @@ function select(g) {
   const p = priceOf(g);
   // Для оценки подгружаем статистику HLTB и пересчитываем карточку, когда она придёт.
   if (p && !p.exact && !(g.hltbId in HLTB)) {
-    loadHltb(g.hltbId).then(st => { if (st && card.dataset.id === String(g.hltbId)) select(g); });
+    loadHltb(g.hltbId).then(st => { if (st && card.dataset.id === String(g.id)) select(g); });
   }
-  card.dataset.id = String(g.hltbId);
+  card.dataset.id = String(g.id);
   const h = (g.seconds || 0) / 3600;
   const blocked = (g.unavailableFor || []).map(u =>
     `<li>${esc(u.playerName)}: ${u.reason === 'previous-event' ? 'проходил(а) в «' + esc(u.eventName) + '»' : 'уже была в этом ивенте'}</li>`).join('');

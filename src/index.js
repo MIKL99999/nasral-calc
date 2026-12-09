@@ -128,6 +128,8 @@ async function hltb(url, ctx) {
 // ---------- цены ----------
 
 // Стартовые цены игр, которые сейчас проходят. ggpReward у текущей игры = точная стартовая цена.
+// Ключ — "c" + id игры в каталоге nasral.pro: у разных игр каталога бывает общий hltbId
+// (Shrek 2 и Shrek 2 Remastered), а цены у них разные.
 async function currentPrices() {
   const r = await fetch(`${API}/public/player/list`, { headers: UA });
   if (!r.ok) throw new Error(`player/list ${r.status}`);
@@ -135,14 +137,16 @@ async function currentPrices() {
   const out = {};
   for (const x of d?.data?.array || []) {
     const c = x.currentAuctionResult;
-    if (c && c.type === "game" && c.hltbId && Number.isFinite(c.ggpReward)) out[String(c.hltbId)] = c.ggpReward;
+    if (c && c.type === "game" && c.catalogGameId && Number.isFinite(c.ggpReward)) out["c" + c.catalogGameId] = c.ggpReward;
   }
   return out;
 }
 
 async function storedPrices(env) {
   if (!env.KNOWN) return {};
-  return (await env.KNOWN.get(KV_PRICES, "json")) || {};
+  const all = (await env.KNOWN.get(KV_PRICES, "json")) || {};
+  // Старые записи хранились по hltbId без префикса — их пропускаем.
+  return Object.fromEntries(Object.entries(all).filter(([k]) => k.startsWith("c")));
 }
 
 async function knownMap(env) {
