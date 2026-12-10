@@ -94,14 +94,15 @@
 
   <details>
     <summary>Как считается цена</summary>
-    <p>Формула восстановлена по данным текущего ивента (134 игр). Сайт её не публикует.</p>
+    <p>Формула восстановлена по данным текущего ивента (142 игры). Сайт её не публикует.</p>
     <p><code>Цена = оценка времени + остальные показатели игры</code>: так сказано в описании эффектов «Зелье Петри» и «Половинчатый». Оценка времени — это 70–80% цены. Время HLTB берётся из категории Main Story, как в поиске на сайте.</p>
     <p>Если игра уже выпадала на ивенте, показывается <b>точная цена</b>: она одинакова для всех стримеров. Иначе это оценка:</p>
-    <p>Для игр от 5 ч: <code>≈ 1.08 − 2.20·√ч + 5.90·ч</code>,<br>
-      минус <code>0.45·ч·(доля_прошедших − 0.31)</code>, доля ограничена 0.15–0.5: чем реже игру допроходят на HLTB, тем она дороже,<br>
-      плюс <code>0.035·ч·(ln(бэклог) − 7.5)</code>: популярные игры чуть дороже,<br>
-      минус <code>0.14·ч</code> за каждые 10 баллов оценки HLTB выше 75,<br>
-      плюс <code>0.40·ч</code> за теги platform / puzzle / side / point-and-click и <code>0.32·ч</code> за strategy / tactical / turn-based,<br>
+    <p>Для игр от 5 ч: <code>≈ 0.72 − 1.70·√ч + 5.88·ч</code>,<br>
+      минус <code>0.47·ч·(доля_прошедших − 0.31)</code>, доля ограничена 0.15–0.5: чем реже игру допроходят на HLTB, тем она дороже,<br>
+      плюс <code>0.036·ч·(ln(бэклог) − 7.5)</code>: популярные игры чуть дороже,<br>
+      минус <code>0.13·ч</code> за каждые 10 баллов оценки HLTB выше 75,<br>
+      плюс <code>0.32·ч</code> за теги platform / puzzle / side / point-and-click и <code>0.25·ч</code> за strategy / tactical / turn-based,<br>
+      минус <code>0.19·ч</code>, если из жанровых категорий сайта у игры только Action/Adventure,<br>
       минус <code>0.08·ч</code> за каждые 10 лет после 2010 года.<br>
       Для игр короче 5 ч — та же идея с отдельными коэффициентами и без года.<br>
       Доля прошедших, бэклог и оценка берутся со страницы игры на HLTB. Если HLTB недоступен, используется запасная формула по часам, жанру и году.<br>
@@ -127,25 +128,34 @@ const PLATFORM_TAGS = ['platform', 'puzzle', 'side', 'point-and-click', 'hidden-
 const STRATEGY_TAGS = ['strategy/tactical', 'strategy', 'tactical', 'turn-based'];
 const isStrategy = (genres = []) => genres.some(t => STRATEGY_TAGS.includes(t));
 const isPlatform = (genres = []) => genres.some(t => PLATFORM_TAGS.includes(t));
-const genreBonus = (genres = []) => (isPlatform(genres) ? 0.4404 : 0) + (isStrategy(genres) ? 0.3757 : 0);
-// Год выпуска в запасной формуле: −0.1142·ч за каждые 10 лет после 2010 (без года считаем 2010).
-const yearBonus = year => Number.isFinite(year) ? -0.1142 * (year - 2010) / 10 : 0;
+// Категории жанров сайта (эффект «Тематическая лихорадка»). Седьмая — «только Action/Adventure»:
+// у игры нет тегов ни одной из шести категорий ниже. Такие игры немного дешевле.
+const SITE_CATEGORIES = [
+  ['shooter', 'fighting', 'hack-and-slash', 'beat-em-up'], ['role-playing'],
+  ['platform', 'puzzle', 'point-and-click', 'hidden-object'],
+  ['strategy/tactical', 'strategy', 'tactical', 'tower-defense', 'city-building'],
+  ['racing/driving'], ['horror', 'survival', 'survival-horror'],
+];
+const isActionAdventureOnly = (genres = []) => !SITE_CATEGORIES.some(c => genres.some(t => c.includes(t)));
+const genreBonus = (genres = []) => (isPlatform(genres) ? 0.4217 : 0) + (isStrategy(genres) ? 0.348 : 0);
+// Год выпуска в запасной формуле: −0.108·ч за каждые 10 лет после 2010 (без года считаем 2010).
+const yearBonus = year => Number.isFinite(year) ? -0.108 * (year - 2010) / 10 : 0;
 // Запасная оценка: часы, жанр и год (если HLTB недоступен).
 const estimate = (h, genres, year) => Math.max(5, Math.round(
-  6.3623 - 5.0475 * Math.sqrt(h) + 6.3047 * h - 0.0066 * h * h + (genreBonus(genres) + yearBonus(year)) * h));
-// Основная оценка: часы + статистика HLTB. Для игр от 5 ч добавляются жанр и год,
+  6.3638 - 5.0678 * Math.sqrt(h) + 6.3243 * h - 0.0069 * h * h + (genreBonus(genres) + yearBonus(year)) * h));
+// Основная оценка: часы + статистика HLTB. Для игр от 5 ч добавляются жанр, категория и год,
 // для коротких — отдельные коэффициенты (у них одна крона — это 5–10% цены).
 const estimateHltb = (h, st, genres, year) => {
   const comp = Math.min(0.5, Math.max(0.15, st.countComp / Math.max(st.countTotal, 1))) - 0.31;
   const blog = Math.log1p(st.countBacklog) - 7.5;
   const score = ((st.reviewScore || 75) - 75) / 10;
   const strat = isStrategy(genres) ? 1 : 0;
-  if (h < SHORT) return Math.max(5, Math.round(5.8636 - 3.9369 * Math.sqrt(h) + 5.9917 * h - 0.0003 * h * h
-    + h * (-0.6337 * comp + 0.0653 * blog - 0.1439 * score + 0.2685 * strat)));
+  if (h < SHORT) return Math.max(5, Math.round(5.8971 - 4.0445 * Math.sqrt(h) + 6.0357 * h - 0.0009 * h * h
+    + h * (-0.5297 * comp + 0.061 * blog - 0.1467 * score + 0.2904 * strat)));
   const yr = Number.isFinite(year) ? (year - 2010) / 10 : 0;
-  return Math.max(5, Math.round(1.0801 - 2.1955 * Math.sqrt(h) + 5.9047 * h - 0.0017 * h * h
-    + h * (-0.4538 * comp + 0.0345 * blog - 0.1415 * score + 0.4041 * (isPlatform(genres) ? 1 : 0)
-           + 0.323 * strat - 0.0803 * yr)));
+  return Math.max(5, Math.round(0.7244 - 1.6963 * Math.sqrt(h) + 5.8811 * h - 0.0024 * h * h
+    + h * (-0.4701 * comp + 0.0364 * blog - 0.1253 * score + 0.3199 * (isPlatform(genres) ? 1 : 0)
+           + 0.2545 * strat - 0.083 * yr - 0.1926 * (isActionAdventureOnly(genres) ? 1 : 0))));
 };
 const HLTB = {};  // id -> статистика или null, если не удалось получить
 async function loadHltb(id) {
