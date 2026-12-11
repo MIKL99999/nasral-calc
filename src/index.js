@@ -3,6 +3,7 @@
 // - /api/search проксирует поиск игр nasral.pro (их API не пускает браузеры с чужих доменов);
 // - /api/known отдаёт точные цены игр, которые уже выпадали на ивенте;
 // - /api/hltb отдаёт статистику игры с HLTB (прошли / всего / бэклог / оценка) для оценки цены;
+// - /api/hepega отдаёт метку сложности игры с hepega.com (Easy / Normal / Tough / Brutal);
 // - cron раз в 15 минут запоминает стартовые цены игр, которые сейчас проходят стримеры (KV);
 // - /admin и /api/admin/* включают и выключают обновление цен с nasral.pro (нужен ADMIN_TOKEN).
 import BUNDLED from "./known.json";
@@ -125,6 +126,45 @@ async function hltb(url, ctx) {
   }
 }
 
+// ---------- сложность с hepega.com ----------
+// У hepega.com (колесо игр тех же авторов) есть метка сложности игры: Easy / Normal / Tough / Brutal.
+// С ней оценка цены точнее. Ищем игру по названию, выбираем совпадение по имени, году и часам.
+
+const HEP_TTL = 86400;
+const norm = s => String(s || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]/g, "");
+
+async function hepega(url, ctx) {
+  const name = (url.searchParams.get("name") || "").trim().slice(0, 100);
+  const year = Number(url.searchParams.get("year")) || null;
+  const hours = Number(url.searchParams.get("h")) || 0;
+  if (name.length < 1) return json({ error: "Нужно название" }, 400);
+
+  const cacheKey = new Request(`https://cache.local/hepega?n=${encodeURIComponent(name.toLowerCase())}&y=${year}&h=${Math.round(hours)}`);
+  const edge = caches.default;
+  const hit = await edge.match(cacheKey);
+  if (hit) return hit;
+
+  try {
+    const q = new URLSearchParams({ mode: "games", q: name, limit: "10" });
+    const r = await fetch(`https://api.hepega.com/v1/hespin/content/search?${q}`, { headers: UA });
+    if (!r.ok) throw new Error(`hepega.com ответил ${r.status}`);
+    const items = (await r.json())?.items || [];
+    let best = null, bestScore = -Infinity;
+    for (const i of items) {
+      const s = (norm(i.name) === norm(name) ? 10 : 0) + (year && i.year === year ? 5 : 0)
+        - Math.abs((i.hoursToBeat || 0) - hours) / 10;
+      if (s > bestScore) { best = i; bestScore = s; }
+    }
+    const found = best && bestScore >= 5;
+    const res = json({ found: !!found, name: found ? best.name : null, difficulty: found ? best.difficulty || null : null },
+      200, HEP_TTL);
+    ctx.waitUntil(edge.put(cacheKey, res.clone()));
+    return res;
+  } catch (e) {
+    return json({ error: String(e.message || e) }, 502);
+  }
+}
+
 // ---------- цены ----------
 
 // Стартовые цены игр, которые сейчас проходят. ggpReward у текущей игры = точная стартовая цена.
@@ -235,6 +275,7 @@ export default {
     if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
     if (path === "/api/search") return search(url, ctx);
     if (path === "/api/hltb") return hltb(url, ctx);
+    if (path === "/api/hepega") return hepega(url, ctx);
     if (path === "/api/known") return json(await knownMap(env), 200, KNOWN_TTL);
     if (path === "/api/status") return json(await status(env));
     return env.ASSETS.fetch(request);

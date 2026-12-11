@@ -97,16 +97,18 @@
     <p>Формула восстановлена по данным текущего ивента (155 игр). Сайт её не публикует.</p>
     <p><code>Цена = оценка времени + остальные показатели игры</code>: так сказано в описании эффектов «Зелье Петри» и «Половинчатый». Оценка времени — это 70–80% цены. Время HLTB берётся из категории Main Story, как в поиске на сайте.</p>
     <p>Если игра уже выпадала на ивенте, показывается <b>точная цена</b>: она одинакова для всех стримеров. Иначе это оценка:</p>
-    <p>Для игр от 5 ч: <code>≈ 1.38 − 2.16·√ч + 5.96·ч</code>,<br>
-      минус <code>0.47·ч·(доля_прошедших − 0.31)</code>, доля ограничена 0.15–0.5: чем реже игру допроходят на HLTB, тем она дороже,<br>
-      плюс <code>0.037·ч·(ln(бэклог) − 7.5)</code>: популярные игры чуть дороже,<br>
-      минус <code>0.12·ч</code> за каждые 10 баллов оценки HLTB выше 75,<br>
-      плюс <code>0.33·ч</code> за теги platform / puzzle / side / point-and-click и <code>0.26·ч</code> за strategy / tactical / turn-based,<br>
-      минус <code>0.19·ч</code>, если из жанровых категорий сайта у игры только Action/Adventure,<br>
-      минус <code>0.08·ч</code> за каждые 10 лет после 2010 года.<br>
+    <p>Для игр от 5 ч: <code>≈ 4.15 − 4.23·√ч + 6.41·ч</code>,<br>
+      плюс <code>0.13·ч</code> за каждый шаг сложности по hepega.com относительно 3 (Easy = 0.5, Normal = 1.5, Tough = 2.75, Brutal = 4.25): Brutal-игры дороже,<br>
+      минус <code>0.25·ч</code>, если у игры нет оценки сложности на hepega.com,<br>
+      минус <code>0.31·ч·(доля_прошедших − 0.31)</code>, доля ограничена 0.15–0.5: чем реже игру допроходят на HLTB, тем она дороже,<br>
+      плюс <code>0.011·ч·(ln(бэклог) − 7.5)</code>: популярные игры чуть дороже,<br>
+      минус <code>0.11·ч</code> за каждые 10 баллов оценки HLTB выше 75,<br>
+      плюс <code>0.33·ч</code> за теги platform / puzzle / side / point-and-click и <code>0.20·ч</code> за strategy / tactical / turn-based,<br>
+      минус <code>0.17·ч</code>, если из жанровых категорий сайта у игры только Action/Adventure,<br>
+      минус <code>0.10·ч</code> за каждые 10 лет после 2010 года.<br>
       Для игр короче 5 ч — та же идея с отдельными коэффициентами и без года.<br>
-      Доля прошедших, бэклог и оценка берутся со страницы игры на HLTB. Если HLTB недоступен, используется запасная формула по часам, жанру и году.<br>
-      На проверке у половины игр ошибка до 3.3%, средняя около 5.7%.</p>
+      Доля прошедших, бэклог и оценка берутся со страницы игры на HLTB, сложность — из поиска hepega.com. Если HLTB недоступен, используется запасная формула по часам, жанру, году и сложности; если недоступен hepega — прежняя формула без сложности.<br>
+      На проверке у половины игр ошибка до 3.4%, средняя около 3.9%.</p>
     <p><b>Быстрое прохождение.</b> Стартовая цена — это потолок. Часы, которые вы не доиграли до HLTB, вычитаются по отдельной шкале. Каждый следующий час стоит дороже:</p>
     <table>
       <tr><th>Часы</th><th>крон за час</th></tr>
@@ -157,6 +159,41 @@ const estimateHltb = (h, st, genres, year) => {
     + h * (-0.4673 * comp + 0.0365 * blog - 0.1215 * score + 0.3262 * (isPlatform(genres) ? 1 : 0)
            + 0.2589 * strat - 0.0824 * yr - 0.1895 * (isActionAdventureOnly(genres) ? 1 : 0))));
 };
+// Сложность с hepega.com (Easy / Normal / Tough / Brutal) — по ней цена точнее.
+// Сложные игры дороже; игры без оценки сложности дешевле. Формулы ниже используются, когда hepega ответил;
+// если он недоступен, остаются формулы выше.
+const DIF_LEVEL = { Easy: 0.5, Normal: 1.5, Tough: 2.75, Brutal: 4.25 };
+const difTerm = (h, d, perLevel, none) => h * (d in DIF_LEVEL ? perLevel * (DIF_LEVEL[d] - 3) : none);
+const estimateDif = (h, genres, year, d) => {
+  const yr = Number.isFinite(year) ? (year - 2010) / 10 : 0;
+  return Math.max(5, Math.round(6.4969 - 4.9834 * Math.sqrt(h) + 6.3718 * h - 0.0075 * h * h
+    + h * (0.3569 * (isPlatform(genres) ? 1 : 0) + 0.2696 * (isStrategy(genres) ? 1 : 0) - 0.1218 * yr)
+    + difTerm(h, d, 0.1569, -0.323)));
+};
+const estimateHltbDif = (h, st, genres, year, d) => {
+  const comp = Math.min(0.5, Math.max(0.15, st.countComp / Math.max(st.countTotal, 1))) - 0.31;
+  const blog = Math.log1p(st.countBacklog) - 7.5;
+  const score = ((st.reviewScore || 75) - 75) / 10;
+  const strat = isStrategy(genres) ? 1 : 0;
+  if (h < SHORT) return Math.max(5, Math.round(6.0404 - 4.1789 * Math.sqrt(h) + 6.138 * h - 0.0022 * h * h
+    + h * (-0.3955 * comp + 0.0307 * blog - 0.1318 * score + 0.233 * strat) + difTerm(h, d, 0.1186, -0.2903)));
+  const yr = Number.isFinite(year) ? (year - 2010) / 10 : 0;
+  return Math.max(5, Math.round(4.1546 - 4.2321 * Math.sqrt(h) + 6.4147 * h - 0.007 * h * h
+    + h * (-0.3143 * comp + 0.0112 * blog - 0.1078 * score + 0.3309 * (isPlatform(genres) ? 1 : 0)
+           + 0.2033 * strat - 0.1008 * yr - 0.1674 * (isActionAdventureOnly(genres) ? 1 : 0))
+    + difTerm(h, d, 0.132, -0.2478)));
+};
+const HEP = {};  // id игры -> { difficulty } или null, если hepega недоступен
+async function loadHep(g) {
+  if (g.id in HEP) return HEP[g.id];
+  try {
+    const p = new URLSearchParams({ name: g.name, year: g.releaseYear ?? '', h: ((g.seconds || 0) / 3600).toFixed(2) });
+    const r = await fetch('/api/hepega?' + p);
+    const d = await r.json();
+    HEP[g.id] = r.ok && 'found' in d ? d : null;
+  } catch { HEP[g.id] = null; }
+  return HEP[g.id];
+}
 const HLTB = {};  // id -> статистика или null, если не удалось получить
 async function loadHltb(id) {
   if (id in HLTB) return HLTB[id];
@@ -187,7 +224,12 @@ function priceOf(g) {
   if (!g.seconds) return null;
   const k = KNOWN['c' + g.id];  // id игры в каталоге nasral.pro
   if (k) return { value: k, exact: true };
-  const h = g.seconds / 3600, st = HLTB[g.hltbId];
+  const h = g.seconds / 3600, st = HLTB[g.hltbId], hp = HEP[g.id];
+  if (hp) {
+    const d = hp.difficulty;
+    return st ? { value: estimateHltbDif(h, st, g.genres, g.releaseYear, d), exact: false, hltb: true, hep: true }
+              : { value: estimateDif(h, g.genres, g.releaseYear, d), exact: false, hep: true };
+  }
   return st ? { value: estimateHltb(h, st, g.genres, g.releaseYear), exact: false, hltb: true }
             : { value: estimate(h, g.genres, g.releaseYear), exact: false, genre: genreBonus(g.genres) > 0 };
 }
@@ -241,10 +283,14 @@ function paint() {
 function select(g) {
   list.innerHTML = ''; items = [];
   const p = priceOf(g);
-  // Для оценки подгружаем статистику HLTB и пересчитываем карточку, когда она придёт.
-  if (p && !p.exact && !(g.hltbId in HLTB)) {
-    loadHltb(g.hltbId).then(st => { if (st && card.dataset.id === String(g.id)) select(g); });
-  }
+  // Для оценки подгружаем статистику HLTB и сложность с hepega и пересчитываем карточку, когда они придут.
+  const again = () => { if (card.dataset.id === String(g.id)) select(g); };
+  if (p && !p.exact && !(g.hltbId in HLTB)) loadHltb(g.hltbId).then(again);
+  if (p && !p.exact && !(g.id in HEP)) loadHep(g).then(again);
+  const hp = HEP[g.id];
+  const difText = !p || p.exact ? '' : !(g.id in HEP) ? ', сложность уточняется…'
+    : !hp ? ', без данных hepega' : hp.difficulty ? `, сложность ${esc(hp.difficulty)}` : ', сложность не оценена';
+  const pending = p && !p.exact && (!(g.hltbId in HLTB) || !(g.id in HEP));
   card.dataset.id = String(g.id);
   const h = (g.seconds || 0) / 3600;
   const blocked = (g.unavailableFor || []).map(u =>
@@ -262,7 +308,7 @@ function select(g) {
         <div class="tags">${g.releaseYear ?? '—'} · HLTB ${fmtH(g.seconds)}${g.genres?.length ? ' · ' + esc(g.genres.join(', ')) : ''}</div>
         <div class="price"><span class="big">${p.exact ? '' : '≈'}${p.value}</span><span>крон</span>
           ${p.exact ? '<span class="badge exact">точная цена: игра уже была на ивенте</span>'
-                    : `<span class="badge">оценка, обычно ${lo}–${hi}${p.hltb ? ', по данным HLTB' : (g.hltbId in HLTB ? ', без данных HLTB' : ', уточняется…')}</span>`}</div>
+                    : `<span class="badge">оценка, обычно ${lo}–${hi}${p.hltb ? ', по данным HLTB' : (g.hltbId in HLTB ? ', без данных HLTB' : '')}${difText}${pending ? ' · уточняется…' : ''}</span>`}</div>
         ${h > 30 ? '<div class="warn">Игра длиннее 30 ч: стример может её реролльнуть.</div>' : ''}
       </div>
     </div>
