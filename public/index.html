@@ -94,15 +94,15 @@
 
   <details>
     <summary>Как считается цена</summary>
-    <p>Формула восстановлена по данным текущего ивента (142 игры). Сайт её не публикует.</p>
+    <p>Формула восстановлена по данным текущего ивента (148 игр). Сайт её не публикует.</p>
     <p><code>Цена = оценка времени + остальные показатели игры</code>: так сказано в описании эффектов «Зелье Петри» и «Половинчатый». Оценка времени — это 70–80% цены. Время HLTB берётся из категории Main Story, как в поиске на сайте.</p>
     <p>Если игра уже выпадала на ивенте, показывается <b>точная цена</b>: она одинакова для всех стримеров. Иначе это оценка:</p>
-    <p>Для игр от 5 ч: <code>≈ 0.72 − 1.70·√ч + 5.88·ч</code>,<br>
-      минус <code>0.47·ч·(доля_прошедших − 0.31)</code>, доля ограничена 0.15–0.5: чем реже игру допроходят на HLTB, тем она дороже,<br>
+    <p>Для игр от 5 ч: <code>≈ 1.77 − 2.44·√ч + 6.02·ч</code>,<br>
+      минус <code>0.49·ч·(доля_прошедших − 0.31)</code>, доля ограничена 0.15–0.5: чем реже игру допроходят на HLTB, тем она дороже,<br>
       плюс <code>0.036·ч·(ln(бэклог) − 7.5)</code>: популярные игры чуть дороже,<br>
-      минус <code>0.13·ч</code> за каждые 10 баллов оценки HLTB выше 75,<br>
+      минус <code>0.12·ч</code> за каждые 10 баллов оценки HLTB выше 75,<br>
       плюс <code>0.32·ч</code> за теги platform / puzzle / side / point-and-click и <code>0.25·ч</code> за strategy / tactical / turn-based,<br>
-      минус <code>0.19·ч</code>, если из жанровых категорий сайта у игры только Action/Adventure,<br>
+      минус <code>0.20·ч</code>, если из жанровых категорий сайта у игры только Action/Adventure,<br>
       минус <code>0.08·ч</code> за каждые 10 лет после 2010 года.<br>
       Для игр короче 5 ч — та же идея с отдельными коэффициентами и без года.<br>
       Доля прошедших, бэклог и оценка берутся со страницы игры на HLTB. Если HLTB недоступен, используется запасная формула по часам, жанру и году.<br>
@@ -137,12 +137,12 @@ const SITE_CATEGORIES = [
   ['racing/driving'], ['horror', 'survival', 'survival-horror'],
 ];
 const isActionAdventureOnly = (genres = []) => !SITE_CATEGORIES.some(c => genres.some(t => c.includes(t)));
-const genreBonus = (genres = []) => (isPlatform(genres) ? 0.4217 : 0) + (isStrategy(genres) ? 0.348 : 0);
-// Год выпуска в запасной формуле: −0.108·ч за каждые 10 лет после 2010 (без года считаем 2010).
-const yearBonus = year => Number.isFinite(year) ? -0.108 * (year - 2010) / 10 : 0;
+const genreBonus = (genres = []) => (isPlatform(genres) ? 0.412 : 0) + (isStrategy(genres) ? 0.3507 : 0);
+// Год выпуска в запасной формуле: −0.1094·ч за каждые 10 лет после 2010 (без года считаем 2010).
+const yearBonus = year => Number.isFinite(year) ? -0.1094 * (year - 2010) / 10 : 0;
 // Запасная оценка: часы, жанр и год (если HLTB недоступен).
 const estimate = (h, genres, year) => Math.max(5, Math.round(
-  6.3638 - 5.0678 * Math.sqrt(h) + 6.3243 * h - 0.0069 * h * h + (genreBonus(genres) + yearBonus(year)) * h));
+  6.4251 - 5.1305 * Math.sqrt(h) + 6.3279 * h - 0.0067 * h * h + (genreBonus(genres) + yearBonus(year)) * h));
 // Основная оценка: часы + статистика HLTB. Для игр от 5 ч добавляются жанр, категория и год,
 // для коротких — отдельные коэффициенты (у них одна крона — это 5–10% цены).
 const estimateHltb = (h, st, genres, year) => {
@@ -150,12 +150,12 @@ const estimateHltb = (h, st, genres, year) => {
   const blog = Math.log1p(st.countBacklog) - 7.5;
   const score = ((st.reviewScore || 75) - 75) / 10;
   const strat = isStrategy(genres) ? 1 : 0;
-  if (h < SHORT) return Math.max(5, Math.round(5.8971 - 4.0445 * Math.sqrt(h) + 6.0357 * h - 0.0009 * h * h
-    + h * (-0.5297 * comp + 0.061 * blog - 0.1467 * score + 0.2904 * strat)));
+  if (h < SHORT) return Math.max(5, Math.round(5.9331 - 4.095 * Math.sqrt(h) + 6.0477 * h - 0.0011 * h * h
+    + h * (-0.547 * comp + 0.0602 * blog - 0.143 * score + 0.2873 * strat)));
   const yr = Number.isFinite(year) ? (year - 2010) / 10 : 0;
-  return Math.max(5, Math.round(0.7244 - 1.6963 * Math.sqrt(h) + 5.8811 * h - 0.0024 * h * h
-    + h * (-0.4701 * comp + 0.0364 * blog - 0.1253 * score + 0.3199 * (isPlatform(genres) ? 1 : 0)
-           + 0.2545 * strat - 0.083 * yr - 0.1926 * (isActionAdventureOnly(genres) ? 1 : 0))));
+  return Math.max(5, Math.round(1.7685 - 2.4351 * Math.sqrt(h) + 6.0169 * h - 0.0034 * h * h
+    + h * (-0.4913 * comp + 0.0361 * blog - 0.1227 * score + 0.3204 * (isPlatform(genres) ? 1 : 0)
+           + 0.2494 * strat - 0.0847 * yr - 0.2031 * (isActionAdventureOnly(genres) ? 1 : 0))));
 };
 const HLTB = {};  // id -> статистика или null, если не удалось получить
 async function loadHltb(id) {
