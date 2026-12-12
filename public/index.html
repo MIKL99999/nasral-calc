@@ -94,21 +94,18 @@
 
   <details>
     <summary>Как считается цена</summary>
-    <p>Формула восстановлена по данным текущего ивента (155 игр). Сайт её не публикует.</p>
+    <p>Формула восстановлена по данным текущего ивента (166 игр). Сайт её не публикует.</p>
     <p><code>Цена = оценка времени + остальные показатели игры</code>: так сказано в описании эффектов «Зелье Петри» и «Половинчатый». Оценка времени — это 70–80% цены. Время HLTB берётся из категории Main Story, как в поиске на сайте.</p>
     <p>Если игра уже выпадала на ивенте, показывается <b>точная цена</b>: она одинакова для всех стримеров. Иначе это оценка:</p>
-    <p>Для игр от 5 ч: <code>≈ 4.15 − 4.23·√ч + 6.41·ч</code>,<br>
-      плюс <code>0.13·ч</code> за каждый шаг сложности по hepega.com относительно 3 (Easy = 0.5, Normal = 1.5, Tough = 2.75, Brutal = 4.25): Brutal-игры дороже,<br>
-      минус <code>0.25·ч</code>, если у игры нет оценки сложности на hepega.com,<br>
-      минус <code>0.31·ч·(доля_прошедших − 0.31)</code>, доля ограничена 0.15–0.5: чем реже игру допроходят на HLTB, тем она дороже,<br>
-      плюс <code>0.011·ч·(ln(бэклог) − 7.5)</code>: популярные игры чуть дороже,<br>
-      минус <code>0.11·ч</code> за каждые 10 баллов оценки HLTB выше 75,<br>
-      плюс <code>0.33·ч</code> за теги platform / puzzle / side / point-and-click и <code>0.20·ч</code> за strategy / tactical / turn-based,<br>
-      минус <code>0.17·ч</code>, если из жанровых категорий сайта у игры только Action/Adventure,<br>
-      минус <code>0.10·ч</code> за каждые 10 лет после 2010 года.<br>
-      Для игр короче 5 ч — та же идея с отдельными коэффициентами и без года.<br>
-      Доля прошедших, бэклог и оценка берутся со страницы игры на HLTB, сложность — из поиска hepega.com. Если HLTB недоступен, используется запасная формула по часам, жанру, году и сложности; если недоступен hepega — прежняя формула без сложности.<br>
-      На проверке у половины игр ошибка до 3.4%, средняя около 3.9%.</p>
+    <p><code>≈ 8.7 − 4.75·√ч + 6.08·ч</code>,<br>
+      <b>сложность</b> по hepega.com: Easy <code>−5.5</code>, Normal <code>−3.3</code>, Tough <code>−0.6</code>, Brutal <code>+2.8</code> кроны, без оценки <code>−3.8</code>. Эта прибавка не зависит от длины игры,<br>
+      минус <code>1.42·√ч·(доля_прошедших − 0.31)</code>, доля ограничена 0.15–0.5: чем реже игру допроходят на HLTB, тем она дороже,<br>
+      минус <code>0.40·√ч</code> за каждые 10 баллов оценки HLTB выше 75,<br>
+      плюс <code>1.22·√ч</code> за теги platform / puzzle / side / point-and-click и <code>1.24·√ч</code> за strategy / tactical / turn-based,<br>
+      минус <code>0.55·√ч</code>, если из жанровых категорий сайта у игры только Action/Adventure,<br>
+      минус <code>0.30·√ч</code> за каждые 10 лет после 2010 года.<br>
+      Формула одна для игр любой длины, цена не бывает ниже 5 крон. Доля прошедших и оценка берутся со страницы игры на HLTB, сложность — из поиска hepega.com. Если один из сайтов недоступен, используются коэффициенты, подобранные без его данных.<br>
+      На проверке у половины игр ошибка до 2.8%, средняя около 3.7%.</p>
     <p><b>Быстрое прохождение.</b> Стартовая цена — это потолок. Часы, которые вы не доиграли до HLTB, вычитаются по отдельной шкале. Каждый следующий час стоит дороже:</p>
     <table>
       <tr><th>Часы</th><th>крон за час</th></tr>
@@ -139,49 +136,27 @@ const SITE_CATEGORIES = [
   ['racing/driving'], ['horror', 'survival', 'survival-horror'],
 ];
 const isActionAdventureOnly = (genres = []) => !SITE_CATEGORIES.some(c => genres.some(t => c.includes(t)));
-const genreBonus = (genres = []) => (isPlatform(genres) ? 0.4085 : 0) + (isStrategy(genres) ? 0.349 : 0);
-// Год выпуска в запасной формуле: −0.1068·ч за каждые 10 лет после 2010 (без года считаем 2010).
-const yearBonus = year => Number.isFinite(year) ? -0.1068 * (year - 2010) / 10 : 0;
-// Запасная оценка: часы, жанр и год (если HLTB недоступен).
-const estimate = (h, genres, year) => Math.max(5, Math.round(
-  6.409 - 5.0772 * Math.sqrt(h) + 6.3146 * h - 0.0065 * h * h + (genreBonus(genres) + yearBonus(year)) * h));
-// Основная оценка: часы + статистика HLTB. Для игр от 5 ч добавляются жанр, категория и год,
-// для коротких — отдельные коэффициенты (у них одна крона — это 5–10% цены).
-const estimateHltb = (h, st, genres, year) => {
-  const comp = Math.min(0.5, Math.max(0.15, st.countComp / Math.max(st.countTotal, 1))) - 0.31;
-  const blog = Math.log1p(st.countBacklog) - 7.5;
-  const score = ((st.reviewScore || 75) - 75) / 10;
-  const strat = isStrategy(genres) ? 1 : 0;
-  if (h < SHORT) return Math.max(5, Math.round(5.9013 - 4.0181 * Math.sqrt(h) + 6.0204 * h - 0.0008 * h * h
-    + h * (-0.5162 * comp + 0.0595 * blog - 0.1422 * score + 0.2948 * strat)));
-  const yr = Number.isFinite(year) ? (year - 2010) / 10 : 0;
-  return Math.max(5, Math.round(1.3774 - 2.1648 * Math.sqrt(h) + 5.9587 * h - 0.003 * h * h
-    + h * (-0.4673 * comp + 0.0365 * blog - 0.1215 * score + 0.3262 * (isPlatform(genres) ? 1 : 0)
-           + 0.2589 * strat - 0.0824 * yr - 0.1895 * (isActionAdventureOnly(genres) ? 1 : 0))));
-};
-// Сложность с hepega.com (Easy / Normal / Tough / Brutal) — по ней цена точнее.
-// Сложные игры дороже; игры без оценки сложности дешевле. Формулы ниже используются, когда hepega ответил;
-// если он недоступен, остаются формулы выше.
+// Сложность с hepega.com: фиксированная прибавка в кронах, от длины игры не зависит.
 const DIF_LEVEL = { Easy: 0.5, Normal: 1.5, Tough: 2.75, Brutal: 4.25 };
-const difTerm = (h, d, perLevel, none) => h * (d in DIF_LEVEL ? perLevel * (DIF_LEVEL[d] - 3) : none);
-const estimateDif = (h, genres, year, d) => {
-  const yr = Number.isFinite(year) ? (year - 2010) / 10 : 0;
-  return Math.max(5, Math.round(6.4969 - 4.9834 * Math.sqrt(h) + 6.3718 * h - 0.0075 * h * h
-    + h * (0.3569 * (isPlatform(genres) ? 1 : 0) + 0.2696 * (isStrategy(genres) ? 1 : 0) - 0.1218 * yr)
-    + difTerm(h, d, 0.1569, -0.323)));
+// Одна формула на все длины: a + b·√ч + c·ч + √ч·(признаки) + сложность.
+// Четыре набора коэффициентов: есть ли статистика HLTB и ответил ли hepega.
+const COEF = {
+  full:    { c: [8.698, -4.748, 6.0781],   comp: -1.4161, score: -0.398,  plat: 1.2248, strat: 1.2449, year: -0.3043, adv: -0.5535, dif: 2.2007, nodif: -3.7571 },
+  noHltb:  { c: [9.4584, -4.9294, 6.028],  comp: 0,       score: 0,       plat: 1.1083, strat: 1.3882, year: -0.3977, adv: -0.441,  dif: 2.4009, nodif: -3.9988 },
+  noHep:   { c: [4.6731, -2.8967, 5.8536], comp: -2.6061, score: -0.3376, plat: 1.3542, strat: 1.2025, year: -0.2384, adv: -0.8272, dif: 0, nodif: 0 },
+  minimal: { c: [4.986, -2.9881, 5.8095],  comp: 0,       score: 0,       plat: 1.2905, strat: 1.4424, year: -0.3221, adv: -0.7175, dif: 0, nodif: 0 },
 };
-const estimateHltbDif = (h, st, genres, year, d) => {
-  const comp = Math.min(0.5, Math.max(0.15, st.countComp / Math.max(st.countTotal, 1))) - 0.31;
-  const blog = Math.log1p(st.countBacklog) - 7.5;
-  const score = ((st.reviewScore || 75) - 75) / 10;
-  const strat = isStrategy(genres) ? 1 : 0;
-  if (h < SHORT) return Math.max(5, Math.round(6.0404 - 4.1789 * Math.sqrt(h) + 6.138 * h - 0.0022 * h * h
-    + h * (-0.3955 * comp + 0.0307 * blog - 0.1318 * score + 0.233 * strat) + difTerm(h, d, 0.1186, -0.2903)));
+// st — статистика HLTB или null, hp — ответ hepega ({ difficulty }) или null, если он недоступен.
+const estimate = (h, genres, year, st, hp) => {
+  const k = COEF[st ? (hp ? 'full' : 'noHep') : (hp ? 'noHltb' : 'minimal')];
+  const comp = st ? Math.min(0.5, Math.max(0.15, st.countComp / Math.max(st.countTotal, 1))) - 0.31 : 0;
+  const score = st ? ((st.reviewScore || 75) - 75) / 10 : 0;
   const yr = Number.isFinite(year) ? (year - 2010) / 10 : 0;
-  return Math.max(5, Math.round(4.1546 - 4.2321 * Math.sqrt(h) + 6.4147 * h - 0.007 * h * h
-    + h * (-0.3143 * comp + 0.0112 * blog - 0.1078 * score + 0.3309 * (isPlatform(genres) ? 1 : 0)
-           + 0.2033 * strat - 0.1008 * yr - 0.1674 * (isActionAdventureOnly(genres) ? 1 : 0))
-    + difTerm(h, d, 0.132, -0.2478)));
+  const signs = k.comp * comp + k.score * score + k.year * yr + (isPlatform(genres) ? k.plat : 0)
+    + (isStrategy(genres) ? k.strat : 0) + (isActionAdventureOnly(genres) ? k.adv : 0);
+  const level = hp && DIF_LEVEL[hp.difficulty];
+  const dif = level ? k.dif * (level - 3) : k.nodif;
+  return Math.max(5, Math.round(k.c[0] + (k.c[1] + signs) * Math.sqrt(h) + k.c[2] * h + dif));
 };
 const HEP = {};  // id игры -> { difficulty } или null, если hepega недоступен
 async function loadHep(g) {
@@ -224,14 +199,8 @@ function priceOf(g) {
   if (!g.seconds) return null;
   const k = KNOWN['c' + g.id];  // id игры в каталоге nasral.pro
   if (k) return { value: k, exact: true };
-  const h = g.seconds / 3600, st = HLTB[g.hltbId], hp = HEP[g.id];
-  if (hp) {
-    const d = hp.difficulty;
-    return st ? { value: estimateHltbDif(h, st, g.genres, g.releaseYear, d), exact: false, hltb: true, hep: true }
-              : { value: estimateDif(h, g.genres, g.releaseYear, d), exact: false, hep: true };
-  }
-  return st ? { value: estimateHltb(h, st, g.genres, g.releaseYear), exact: false, hltb: true }
-            : { value: estimate(h, g.genres, g.releaseYear), exact: false, genre: genreBonus(g.genres) > 0 };
+  const st = HLTB[g.hltbId], hp = HEP[g.id];
+  return { value: estimate(g.seconds / 3600, g.genres, g.releaseYear, st, hp), exact: false, hltb: !!st };
 }
 
 q.addEventListener('input', () => {
