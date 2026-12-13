@@ -1,41 +1,58 @@
 ﻿Игра;HLTB_часы;Год;Оценка;Цена;Оценка_формулы;Ошибка_%;Макс_потеря_за_быстрое;Доля_прошедших_HLTB;Бэклог_HLTB;Жанры;Сложность_hepega
 100 New Year Cats;0,14;2024;64;4;5;+25;0;0,85;5;side, point-and-click, hidden-object;Normal
-100 Cats New York;0,15;2024;64;5;5;+0;0;0,88;2;hidden-object;
-The Exit 8;0,68;2023;71;9;9;+0;0;0,60;628;first-person, adventure, horror, puzzle;Tough
-Freddi Fish 2: The Case of the Haunted Schoolhouse;0,76;1996;67;8;6;-25;0;0,23;554;adventure;Normal
+100 Cats New York;0,15;2024;64;5;6;+20;0;0,88;2;hidden-object;
+100 India Cats;0,17;2025;65;6;6;+0;0;0,67;0;point-and-click, hidden-object;
+QUICKERFLAK;0,47;2022;65;6;6;+0;0;0,10;188;top-down, action;
+The Stanley Parable;0,62;2011;80;7;5;-29;0;0,69;39;adventure;
+The Exit 8;0,68;2023;71;9;10;+11;0;0,60;628;first-person, adventure, horror, puzzle;Tough
+Freddi Fish 2: The Case of the Haunted Schoolhouse;0,76;1996;67;8;7;-12;0;0,23;554;adventure;Normal
+Chip 'n Dale Rescue Rangers;1,09;1990;74;11;10;-9;0;0,66;207;platform;
 Woodle Tree;1,11;2014;42;11;10;-9;0;0,18;1197;platform;Normal
+Darkwing Duck;1,36;1992;70;10;9;-10;0;0,54;190;action;
+The Stanley Parable;1,48;2013;79;10;11;+10;0;0,50;9355;first-person, adventure;Tough
 Toy Story 2;1,54;1999;41;10;10;+0;0;0,27;34;;
+Touhou Koumakyou ~ The Embodiment of Scarlet Devil;1,69;2002;75;10;10;+0;0;0,60;88;scrolling, shooter;
+What Remains of Edith Finch;2,12;2017;82;10;10;+0;0;0,59;6047;first-person, adventure;Normal
 No, I'm not a Human;2,43;2025;73;15;15;+0;0;0,40;468;first-person, text, incremental, horror, management;Tough
-I Am Your Beast;2,55;2024;80;21;18;-14;0;0,36;490;first-person, shooter;Brutal
-Mega Man 2;2,80;1988;80;15;17;+13;0;0,70;780;side, scrolling, action, platform, shooter;
-Casper;2,83;1996;59;14;15;+7;0;0,26;83;action, adventure;
+I Am Your Beast;2,55;2024;80;21;19;-10;0;0,36;490;first-person, shooter;Brutal
+Mega Man 2;2,80;1988;80;15;16;+7;0;0,70;780;side, scrolling, action, platform, shooter;
+Casper;2,83;1996;59;14;16;+14;0;0,26;83;action, adventure;
 Through the Woods;2,86;2016;59;14;15;+7;0;0,12;1198;adventure;Normal
 Level Devil;3,00;2024;72;16;17;+6;0;0,31;44;platform;
-Eryi's Action;3,00;2012;62;25;25;+0;0;0,11;442;action, platform, puzzle;Brutal
+Eryi's Action;3,00;2012;62;25;26;+4;0;0,11;442;action, platform, puzzle;Brutal
+Portal;3,12;2007;85;23;21;-9;0;0,59;19879;first-person, platform, puzzle;Tough
+Streets of Rage 4;3,18;2020;79;25;22;-12;0;0,41;2866;beat-em-up;Brutal
 Duke Nukem 3D: Plutonium Pak;3,50;1997;81;22;21;-5;0;0,42;39;first-person, shooter;Tough
-COP BASTARD;3,54;2026;70;16;16;+0;0;0,55;8;first-person, shooter;
-Limbo;3,58;2010;76;26;23;-12;0;0,45;16137;side, scrolling, platform, puzzle;Tough
+COP BASTARD;3,54;2026;70;16;17;+6;0;0,55;8;first-person, shooter;
+Marvel Cosmic Invasion;3,54;2025;75;24;20;-17;0;0,53;313;arcade, beat-em-up, fighting;Tough
+Limbo;3,58;2010;76;26;22;-15;0;0,45;16137;side, scrolling, platform, puzzle;Tough
 Gal*Gun: Double Peace;3,69;2016;67;21;22;+5;0;0,19;934;on-rails, shooter;Tough
 LEGO Racers 2;3,73;2001;63;23;23;+0;0;0,50;61;racing/driving;Tough
 Kane & Lynch 2: Dog Days;4,06;2010;58;25;25;+0;0;0,22;4799;third-person, shooter;Tough
 Chicken Little;4,08;2005;53;24;24;+0;0;0,35;232;action, adventure;Tough
 To the Moon;4,12;2011;82;20;20;+0;0;0,41;10320;adventure, role-playing;Normal
 Tekken 8;4,16;2024;82;24;22;-8;0;0,37;963;fighting;Tough
-Yume Nikki;5,03;2004;75;24;24;+0;14;0,18;2231;top-down, adventure;
+Mega Man 11;4,89;2018;77;29;30;+3;0;0,24;3042;action, platform;Tough
+Yume Nikki;5,03;2004;75;24;25;+4;14;0,18;2231;top-down, adventure;
 Quake III Arena;5,06;1999;81;28;29;+4;14;0,18;2652;first-person, shooter;Tough
 Iron Blight;5,07;2026;80;22;22;+0;14;0,39;11;action;
 Shrek 2;5,08;2004;66;26;28;+8;14;0,65;219;action, adventure;Tough
 Shrek 2 Remastered;5,08;2004;66;25;25;+0;14;0,65;219;action, adventure;
 Outlast;5,14;2013;77;28;28;+0;15;0,29;12944;first-person, horror;Tough
-Machinarium;5,14;2009;77;29;31;+7;15;0,30;6738;point-and-click, adventure;Tough
-Hotline Miami;5,24;2012;82;30;31;+3;15;0,40;14500;top-down, action, shooter;Brutal
+Machinarium;5,14;2009;77;29;32;+10;15;0,30;6738;point-and-click, adventure;Tough
+Hotline Miami;5,24;2012;82;30;32;+7;15;0,40;14500;top-down, action, shooter;Brutal
 Squirrel with a Gun;5,43;2024;67;29;29;+0;15;0,12;1089;action, adventure;Tough
-How to Fish;5,54;2026;75;24;24;+0;16;0,50;142;action, simulation;
+Full Throttle;5,45;1995;81;31;32;+3;16;0,59;136;side, point-and-click, adventure, puzzle;Tough
+How to Fish;5,54;2026;75;24;25;+4;16;0,50;142;action, simulation;
+Call of Duty: Black Ops Cold War;5,55;2020;73;27;29;+7;16;0,55;1490;first-person, shooter;Tough
+I Am Jesus Christ;5,64;2026;54;34;34;+0;16;0,31;43;adventure;Brutal
+Mortal Kombat X;5,70;2015;75;32;31;-3;16;0,34;5605;fighting;Tough
 Vivisector: Beast Within;5,98;2006;66;32;33;+3;17;0,47;22;first-person, shooter;Tough
 Resident Evil 3;6,01;2020;75;34;32;-6;17;0,49;9799;third-person, horror, shooter, survival;Tough
-Mirror's Edge;6,08;2008;75;33;33;+0;17;0,39;14076;first-person, platform;
+Mirror's Edge;6,08;2008;75;33;34;+3;17;0,39;14076;first-person, platform;
+Call of Duty: Modern Warfare 3;6,15;2011;74;32;33;+3;18;0,63;3073;first-person, shooter;Tough
 Dawg Game;6,16;2025;95;26;26;+0;18;0,76;2;action, adventure, simulation;
-Getting Over It with Bennett Foddy;6,26;2017;72;45;44;-2;18;0,14;4668;side, action, strategy;Brutal
+Getting Over It with Bennett Foddy;6,26;2017;72;45;43;-4;18;0,14;4668;side, action, strategy;Brutal
 Mortal Kombat 11;6,33;2019;77;37;34;-8;18;0,32;4982;fighting;Tough
 Toy Story 2: Buzz Lightyear to the Rescue;6,38;1999;72;31;31;+0;18;0,55;399;;
 Serious Sam: The First Encounter;6,39;2001;75;36;36;+0;18;0,17;3557;first-person, third-person, shooter;Tough
@@ -43,24 +60,25 @@ Zombotron;6,46;2019;72;32;34;+6;18;0,07;818;;Tough
 Crysis 3;6,63;2013;72;35;36;+3;19;0,33;4471;first-person, action, shooter;Tough
 Gun;6,67;2005;76;36;36;+0;19;0,40;1118;third-person, action, adventure, shooter;Tough
 The Mercury Man;6,70;2018;75;36;35;-3;19;0,21;62;adventure;Tough
-Call of Duty 4: Modern Warfare;6,89;2007;81;34;36;+6;20;0,66;3023;first-person, shooter;Tough
+Call of Duty 4: Modern Warfare;6,89;2007;81;34;37;+9;20;0,66;3023;first-person, shooter;Tough
 Postal 2;7,01;2003;72;39;39;+0;20;0,20;6568;first-person, shooter;Tough
 Harry Potter and the Chamber of Secrets;7,03;2002;71;37;37;+0;20;0,66;595;action, adventure;Tough
 Undertale;7,05;2015;87;41;40;-2;20;0,39;19731;top-down, turn-based, role-playing;Tough
 Call of Duty: Black Ops;7,12;2010;79;36;38;+6;20;0,63;3585;first-person, action, shooter;Tough
-Metal Gear Rising: Revengeance;7,21;2013;83;41;41;+0;21;0,38;10858;action, hack-and-slash;Brutal
+Metal Gear Rising: Revengeance;7,21;2013;83;41;42;+2;21;0,38;10858;action, hack-and-slash;Brutal
 CloverPit;7,51;2025;74;43;43;+0;21;0,23;766;first-person, horror, roguelike, strategy/tactical;Tough
-Sifu;7,73;2022;80;43;42;-2;22;0,24;6984;action;Brutal
+Sifu;7,73;2022;80;43;43;+0;22;0,24;6984;action;Brutal
 Advent Rising;7,97;2005;67;44;43;-2;23;0,19;687;third-person, action-adventure;Tough
-Max Payne;8,07;2001;81;42;43;+2;23;0,41;7254;third-person, shooter;Tough
-The End Is Nigh;8,29;2017;77;46;46;+0;24;0,14;1767;action, adventure;Brutal
+Max Payne;8,07;2001;81;42;44;+5;23;0,41;7254;third-person, shooter;Tough
+The End Is Nigh;8,29;2017;77;46;47;+2;24;0,14;1767;action, adventure;Brutal
+SaGa Emerald Beyond;8,48;2024;70;50;49;-2;24;0,08;158;role-playing;Brutal
 Dispatch;8,55;2025;87;35;38;+9;24;0,61;2080;action, adventure, management;Normal
 Portal 2;8,58;2011;90;50;48;-4;24;0,51;25748;first-person, real-time, platform, puzzle;Tough
 Star Wars: Republic Commando;8,74;2005;76;46;48;+4;25;0,20;7401;first-person, action, shooter;Tough
 Resident Evil 2;8,88;2019;88;45;45;+0;25;0,49;13258;third-person, horror, shooter, survival;Tough
-DeathSpank;8,88;2010;74;44;47;+7;25;0,25;1392;action;Tough
+DeathSpank;8,88;2010;74;44;46;+5;25;0,25;1392;action;Tough
 DmC: Devil May Cry;9,16;2013;76;47;49;+4;26;0,34;9757;beat-em-up, hack-and-slash;Tough
-Super Meat Boy;9,17;2010;79;55;57;+4;26;0,18;14968;side, platform;Brutal
+Super Meat Boy;9,17;2010;79;55;56;+2;26;0,18;14968;side, platform;Brutal
 Silent Hill 4: The Room;9,20;2004;72;49;50;+2;26;0,40;1288;third-person, horror, survival;Tough
 Visage;9,21;2020;72;50;53;+6;26;0,20;1193;first-person, real-time, horror, survival;Brutal
 Duke Nukem 3D;9,22;1996;79;48;51;+6;26;0,32;1008;first-person, shooter;Tough
@@ -72,53 +90,56 @@ Heavy Rain;9,99;2010;77;45;48;+7;28;0,43;7597;adventure, interactive-art;
 Ninja Gaiden 2 Black;10,07;2025;78;55;55;+0;29;0,41;532;third-person, action, adventure, hack-and-slash;Brutal
 Clive Barker's Undying;10,23;2001;76;54;56;+4;29;0,33;328;first-person, shooter;Tough
 Neon White;10,47;2022;85;58;58;+0;30;0,33;3664;first-person, action, platform, shooter;Tough
-Cuphead;10,57;2017;87;57;60;+5;30;0,32;11931;side, action;Brutal
+Cuphead;10,57;2017;87;57;59;+4;30;0,32;11931;side, action;Brutal
 Jump King;10,70;2019;76;70;65;-7;31;0,17;1086;platform;Brutal
 The Saboteur;10,96;2009;74;56;57;+2;32;0,28;1784;action, open-world;Tough
 Hitman: Codename 47;10,98;2000;65;64;64;+0;32;0,13;6727;third-person, action, stealth;Brutal
 Resident Evil Requiem;11,09;2026;89;53;55;+4;32;0,64;1746;first-person, third-person, horror, survival;Tough
-Need for Speed: Undercover;11,23;2008;62;60;62;+3;32;0,37;1282;racing/driving;Tough
+Need for Speed: Undercover;11,23;2008;62;60;61;+2;32;0,37;1282;racing/driving;Tough
 Frostpunk 2;11,55;2024;76;65;65;+0;34;0,21;897;real-time, strategy/tactical, survival;Tough
-Hitman: Blood Money;11,85;2006;82;67;68;+1;35;0,19;9995;third-person, shooter, strategy/tactical;Tough
+Hitman: Blood Money;11,85;2006;82;67;69;+3;35;0,19;9995;third-person, shooter, strategy/tactical;Tough
 Impossible Creatures;11,92;2002;71;71;71;+0;35;0,08;521;real-time, strategy/tactical;Tough
 Devil May Cry 3: Dante's Awakening;11,92;2005;84;60;60;+0;35;0,43;1043;action, adventure, hack-and-slash;
 Cairn;11,93;2026;85;54;56;+4;35;0,37;553;third-person, action, adventure, simulation;
 Batman: Arkham Asylum;11,96;2009;85;63;62;-2;35;0,66;2550;third-person, action, adventure, beat-em-up;Tough
 The Ascent;11,98;2021;70;68;68;+0;35;0,13;5336;top-down, action, open-world, role-playing, shooter;Brutal
 Street Racing Syndicate;12,07;2004;60;68;68;+0;35;0,07;1409;racing/driving;Tough
+Detroit: Become Human;12,08;2018;84;56;60;+7;35;0,48;9817;third-person, adventure;Tough
 Carmageddon TDR 2000;12,09;2000;58;69;67;-3;35;0,12;442;car-combat;Tough
 Dead Space;12,16;2023;83;62;63;+2;36;0,37;5773;third-person, horror, shooter, survival;Tough
 Dishonored;12,17;2012;83;65;62;-5;36;0,39;20907;first-person, action, sandbox, stealth;Tough
 Prince of Persia: Warrior Within;12,23;2004;77;71;71;+0;36;0,29;4395;action, adventure, platform;Tough
-Vangers;12,26;1998;58;72;74;+3;36;0,03;476;action, adventure, racing/driving;Brutal
+Vangers;12,26;1998;58;72;73;+1;36;0,03;476;action, adventure, racing/driving;Brutal
 Ace Combat 7: Skies Unknown;12,29;2019;80;66;66;+0;36;0,26;3823;action, flight;Brutal
 Naruto Shippuden: Ultimate Ninja Storm 2;12,35;2010;76;62;63;+2;36;0,44;1540;fighting;
 FlatOut 2;12,37;2006;82;64;67;+5;36;0,22;1895;racing/driving;Tough
 Assassin's Creed: Revelations;12,46;2011;76;62;64;+3;36;0,52;8059;action, open-world;Tough
-Batman: Arkham Origins;12,52;2013;75;64;65;+2;37;0,36;15844;action, adventure;Tough
+Slay the Spire;12,46;2019;84;68;67;-1;37;0,21;11500;card-game, roguelike;Brutal
+Batman: Arkham Origins;12,52;2013;75;64;64;+0;37;0,36;15844;action, adventure;Tough
 Dishonored 2;12,53;2016;82;64;64;+0;37;0,29;14869;first-person, action, adventure, sandbox, stealth;Tough
 Silver;12,63;1999;69;71;68;-4;37;0,16;404;role-playing;
-Batman: Arkham City;12,66;2011;86;70;70;+0;37;0,53;4425;third-person, action, adventure, beat-em-up, puzzle;Tough
+Batman: Arkham City;12,66;2011;86;70;71;+1;37;0,53;4425;third-person, action, adventure, beat-em-up, puzzle;Tough
 Inscryption;12,83;2021;86;69;66;-4;38;0,36;6811;card-game, horror, roguelike;Tough
 LEGO Batman: Legacy of the Dark Knight;12,97;2026;79;61;65;+7;38;0,36;636;action, adventure, open-world;Tough
-Catherine;13,20;2011;81;80;78;-2;39;0,25;6927;adventure, horror, platform, puzzle;Brutal
+Catherine;13,20;2011;81;80;79;-1;39;0,25;6927;adventure, horror, platform, puzzle;Brutal
 Silent Hill: Townfall;13,45;2026;72;70;70;+0;40;0,41;422;first-person, real-time, horror, survival;Tough
 Grand Theft Auto III: The Definitive Edition;13,73;2001;74;72;73;+1;41;0,33;9856;action, open-world;Tough
-Blasphemous;14,02;2019;80;79;79;+0;42;0,22;11949;side, action, platform;Tough
-Life Is Strange;14,14;2015;84;68;69;+1;42;0,45;15771;third-person, adventure;Normal
+Blasphemous;14,02;2019;80;79;77;-3;42;0,22;11949;side, action, platform;Tough
+Life Is Strange;14,14;2015;84;68;68;+0;42;0,45;15771;third-person, adventure;Normal
 The Last of Us Part I;14,31;2022;91;74;72;-3;42;0,52;4073;third-person, action, adventure, horror, shooter, survival;Tough
 Assassin's Creed;14,88;2007;70;83;75;-10;44;0,56;7986;third-person, real-time, action, adventure, sandbox, stealth;
 Cronos: The New Dawn;15,08;2025;78;80;82;+2;45;0,37;785;third-person, horror, survival;Brutal
 Warhammer 40,000: Dawn of War II;15,13;2009;77;90;87;-3;45;0,19;5913;real-time, strategy/tactical;Tough
-Sleeping Dogs;15,30;2012;82;79;81;+3;46;0,42;6594;third-person, action, shooter;Tough
+Sleeping Dogs;15,30;2012;82;79;80;+1;46;0,42;6594;third-person, action, shooter;Tough
 Black Mesa;15,31;2020;83;78;80;+3;46;0,26;11780;first-person, shooter;Tough
 Resident Evil 4;15,61;2005;89;87;82;-6;47;0,42;12328;third-person, horror, shooter, survival;Tough
-Middle-Earth: Shadow of Mordor;15,72;2014;78;86;84;-2;47;0,36;19529;third-person, action, open-world, role-playing;Tough
-art of rally;16,23;2020;71;88;88;+0;49;0,16;1268;racing/driving;Tough
+Middle-Earth: Shadow of Mordor;15,72;2014;78;86;83;-3;47;0,36;19529;third-person, action, open-world, role-playing;Tough
+art of rally;16,23;2020;71;88;87;-1;49;0,16;1268;racing/driving;Tough
 Blade of Darkness;16,32;2001;78;87;84;-3;49;0,11;829;third-person, real-time, action, adventure;
 Severance: Blade of Darkness;16,32;2001;78;87;84;-3;49;0,11;829;third-person, real-time, action, adventure;
-Hard Truck 2: King of the Road;16,40;2000;80;88;85;-3;49;0,40;26;racing/driving;
+Hard Truck 2: King of the Road;16,40;2000;80;88;86;-2;49;0,40;26;racing/driving;
 Salt & Sanctuary;16,42;2016;77;88;89;+1;49;0,16;4797;scrolling, action;Brutal
+The Witness;16,88;2016;79;98;99;+1;51;0,21;10282;first-person, adventure, puzzle;Brutal
 A Plague Tale: Requiem;17,00;2022;83;91;86;-5;51;0,36;6074;third-person, action, adventure, stealth;Tough
 Outer Wilds;17,09;2019;90;90;87;-3;52;0,29;11475;first-person, action, adventure, open-world;Tough
 Batman: Arkham Knight;17,20;2015;83;104;96;-8;52;0,35;20546;third-person, action, adventure, beat-em-up, open-world, puzzle, vehicular-combat;Tough
@@ -127,18 +148,18 @@ The Elder Scrolls IV: Oblivion Remastered;18,03;2025;80;99;95;-4;55;0,21;2847;fi
 Warcraft III: The Frozen Throne;18,27;2003;89;104;99;-5;55;0,69;390;real-time, strategy/tactical;
 Valor Mortis;18,57;2026;74;98;95;-3;56;0,29;228;first-person, action, role-playing;
 The Outer Worlds 2;19,06;2025;75;106;101;-5;58;0,30;934;first-person, third-person, action, adventure, open-world, role-playing, shooter;Tough
-Assassin's Creed II;19,28;2009;84;104;100;-4;59;0,58;10065;third-person, action, adventure, open-world;Tough
+Assassin's Creed II;19,28;2009;84;104;99;-5;59;0,58;10065;third-person, action, adventure, open-world;Tough
 Thief Gold;20,10;1999;83;115;111;-3;61;0,07;7769;first-person, action, simulation, stealth;Brutal
 Need for Speed: Most Wanted;20,17;2005;84;112;107;-4;62;0,66;826;open-world, racing/driving;Tough
 Shadowrun: Hong Kong;20,32;2015;77;123;116;-6;62;0,10;6124;isometric, turn-based, role-playing, strategy/tactical;Tough
 StarCraft: Brood War;20,44;1998;88;117;112;-4;63;0,63;277;real-time, strategy/tactical;
-Tyranny;20,45;2016;77;116;111;-4;63;0,15;4797;top-down, real-time, role-playing;Tough
+Tyranny;20,45;2016;77;116;110;-5;63;0,15;4797;top-down, real-time, role-playing;Tough
 Warcraft II: Tides of Darkness;20,53;1995;81;122;117;-4;63;0,57;228;real-time, strategy/tactical;Tough
-Black Book;20,78;2021;72;116;113;-3;64;0,05;4253;adventure, card-game, role-playing;Tough
+Black Book;20,78;2021;72;116;112;-3;64;0,05;4253;adventure, card-game, role-playing;Tough
 Command & Conquer: Red Alert 3;20,94;2008;75;124;121;-2;65;0,16;3124;real-time, strategy;Tough
-The Last Stand: Aftermath;21,04;2021;65;118;113;-4;65;0,07;709;action, adventure, roguelike;Tough
-XCOM: Chimera Squad;21,30;2020;72;123;122;-1;66;0,09;6140;turn-based, strategy/tactical;Tough
-Tokyo Xtreme Racer;21,35;2025;78;112;114;+2;66;0,20;184;racing/driving;Tough
+The Last Stand: Aftermath;21,04;2021;65;118;112;-5;65;0,07;709;action, adventure, roguelike;Tough
+XCOM: Chimera Squad;21,30;2020;72;123;121;-2;66;0,09;6140;turn-based, strategy/tactical;Tough
+Tokyo Xtreme Racer;21,35;2025;78;112;113;+1;66;0,20;184;racing/driving;Tough
 OMORI;21,43;2020;88;116;113;-3;66;0,31;4328;horror, role-playing;Tough
 Shattered Pixel Dungeon;21,68;2014;89;121;119;-2;67;0,11;116;top-down, turn-based, roguelike, role-playing;
 Zero Parades: For Dead Spies;21,71;2026;81;121;115;-5;68;0,22;229;role-playing;Tough
@@ -151,14 +172,15 @@ Enter the Gungeon;22,55;2016;80;129;123;-5;71;0,12;9841;roguelike;Brutal
 Hedon Bloodrite;22,59;2019;77;114;119;+4;71;0,15;151;first-person, adventure, shooter;
 Queen's Domain;22,93;2026;84;117;118;+1;72;0,26;218;action, role-playing;
 Hades;23,61;2020;88;134;128;-4;75;0,35;17689;isometric, action, hack-and-slash, roguelike, role-playing;Brutal
-Romancing SaGa: Minstrel Song;24,06;2005;77;138;142;+3;76;0,07;452;third-person, turn-based, role-playing;Brutal
+Romancing SaGa: Minstrel Song;24,06;2005;77;138;143;+4;76;0,07;452;third-person, turn-based, role-playing;Brutal
 Mass Effect 2;24,61;2010;90;130;130;+0;79;0,47;11520;third-person, action, role-playing, shooter;Tough
 The Void;24,64;2009;78;123;129;+5;79;0,05;1984;;
+L.A. Noire: The Complete Edition;25,09;2011;81;129;134;+4;80;0,44;683;third-person, action, adventure, shooter;Tough
 Ghost of Tsushima;25,16;2020;88;124;126;+2;81;0,50;8715;third-person, action, adventure, open-world;
-Risen 3: Titan Lords;25,22;2014;71;137;139;+1;81;0,14;2980;third-person, adventure, role-playing;Tough
+Risen 3: Titan Lords;25,22;2014;71;137;138;+1;81;0,14;2980;third-person, adventure, role-playing;Tough
 Aliens: Dark Descent;25,29;2023;76;142;147;+4;82;0,09;2563;real-time, action, adventure, strategy/tactical;Brutal
 Romancing SaGa 3;25,77;1995;76;148;147;-1;84;0,07;817;role-playing;Brutal
-Cyberpunk 2077;26,16;2020;84;137;139;+1;87;0,41;19291;first-person, action, role-playing, shooter;Tough
+Cyberpunk 2077;26,16;2020;84;137;138;+1;87;0,41;19291;first-person, action, role-playing, shooter;Tough
 XCOM: Enemy Unknown;26,72;2012;84;150;155;+3;90;0,25;14403;turn-based, strategy/tactical;Brutal
 Fallout: New Vegas;26,72;2010;88;144;144;+0;90;0,28;24049;first-person, third-person, action, open-world, role-playing, shooter;Tough
 Grand Theft Auto IV;27,04;2008;83;141;145;+3;91;0,47;6812;third-person, action, sandbox, shooter;Tough
@@ -170,9 +192,11 @@ Divinity II: Developer's Cut;29,53;2012;72;163;163;+0;105;0,06;5795;role-playing
 Sekiro: Shadows Die Twice;30,23;2019;92;159;161;+1;109;0,38;11917;third-person, action, adventure;Brutal
 Yakuza 0 Director's Cut;30,94;2025;87;159;162;+2;113;0,27;422;action, adventure;Tough
 The Elder Scrolls IV: Oblivion - Game of the Year Edition;31,18;2007;83;167;171;+2;115;0,17;8522;first-person, third-person, action, adventure, open-world, role-playing;Tough
-Grand Theft Auto V;32,05;2013;87;168;172;+2;120;0,50;18064;first-person, third-person, action, open-world, racing/driving, shooter;Tough
+Grand Theft Auto V;32,05;2013;87;168;171;+2;120;0,50;18064;first-person, third-person, action, open-world, racing/driving, shooter;Tough
+FIFA 18;32,69;2017;70;172;174;+1;123;0,51;182;simulation, sports;Tough
 The Elder Scrolls V: Skyrim;35,34;2011;86;191;192;+1;138;0,38;17128;first-person, third-person, action, open-world, role-playing;Tough
-Gothic 1 Remake;36,84;2026;79;205;203;-1;146;0,33;368;third-person, action, adventure, open-world, role-playing;Brutal
+Gothic 1 Remake;36,84;2026;79;205;202;-1;146;0,33;368;third-person, action, adventure, open-world, role-playing;Brutal
+FIFA 19;37,28;2018;67;203;200;-1;149;0,50;146;simulation, sports;Tough
 The Elder Scrolls III: Morrowind;43,40;2002;84;245;242;-1;183;0,12;10174;first-person, third-person, action, hack-and-slash, open-world, role-playing;Tough
 Terraria;51,74;2011;87;286;295;+3;230;0,23;18447;side, action, adventure, open-world, role-playing, sandbox;Tough
-Minecraft;65,24;2011;89;356;360;+1;305;0,50;2430;first-person, third-person, open-world, sandbox, survival;Tough
+Minecraft;65,24;2011;89;356;361;+1;305;0,50;2430;first-person, third-person, open-world, sandbox, survival;Tough
